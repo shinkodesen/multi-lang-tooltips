@@ -63,7 +63,7 @@ public final class NameTranslator {
      * as {@link #line(Component)}.
      */
     public static @Nullable String translate(Component text) {
-        if (!MultiLangConfig.enabled()) {
+        if (!MultiLangConfig.enabled() || !MultiLangConfig.hasTargetLanguage()) {
             return null;
         }
         String gameLanguage = Minecraft.getInstance().getLanguageManager().getSelected();

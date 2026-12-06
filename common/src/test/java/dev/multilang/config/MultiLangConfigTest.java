@@ -26,6 +26,7 @@ class MultiLangConfigTest {
         assertEquals(MultiLangConfig.DEFAULT_LANGUAGE, MultiLangConfig.targetLanguage());
         assertEquals(ModifierKey.SHIFT, MultiLangConfig.enchantmentKey());
         assertTrue(MultiLangConfig.enabled());
+        assertFalse(MultiLangConfig.hasTargetLanguage()); // no second language until one is picked
     }
 
     @Test
@@ -40,6 +41,7 @@ class MultiLangConfigTest {
 
         MultiLangConfig.load(dir);
         assertEquals("ja_jp", MultiLangConfig.targetLanguage());
+        assertTrue(MultiLangConfig.hasTargetLanguage());
         assertEquals(ModifierKey.ALWAYS, MultiLangConfig.enchantmentKey());
         assertFalse(MultiLangConfig.popupIntegration());
         assertTrue(MultiLangConfig.hideMainLanguage());

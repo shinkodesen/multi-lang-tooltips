@@ -19,7 +19,7 @@ public final class MultiLang {
     /** @param configDir the loader's config folder */
     public static void init(Path configDir) {
         MultiLangConfig.load(configDir);
-        LOGGER.info("[{}] Second-language tooltips enabled (target: {})", MOD_ID,
+        LOGGER.info("[{}] Second-language tooltips loaded (target: {})", MOD_ID,
                 MultiLangConfig.targetLanguage());
     }
 }
