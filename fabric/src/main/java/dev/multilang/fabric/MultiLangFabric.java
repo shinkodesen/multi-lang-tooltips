@@ -2,8 +2,13 @@ package dev.multilang.fabric;
 
 import dev.multilang.MultiLang;
 import dev.multilang.lang.SecondaryLanguage;
+import dev.multilang.toggle.MainLanguageToggle;
 import dev.multilang.tooltip.TooltipHandler;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
@@ -32,5 +37,11 @@ public final class MultiLangFabric implements ClientModInitializer {
                 });
 
         ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> TooltipHandler.onTooltip(stack, lines));
+
+        KeyBindingHelper.registerKeyBinding(MainLanguageToggle.KEY);
+        ClientTickEvents.END_CLIENT_TICK.register(client -> MainLanguageToggle.onClientTick());
+        ScreenEvents.AFTER_INIT.register((client, screen, width, height) ->
+                ScreenKeyboardEvents.afterKeyPress(screen).register((current, key, scancode, modifiers) ->
+                        MainLanguageToggle.onScreenKeyPressed(current, key, scancode)));
     }
 }

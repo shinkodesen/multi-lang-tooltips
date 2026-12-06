@@ -20,22 +20,34 @@ public final class NameTranslator {
 
     /** Second-language line for an item, or {@code null} if none should be shown. */
     public static @Nullable Component line(ItemStack stack) {
+        String translated = translate(stack);
+        return translated == null ? null : style(Component.literal(translated));
+    }
+
+    /** Plain second-language name of an item, or {@code null} if none should be shown (e.g. renamed). */
+    public static @Nullable String translate(ItemStack stack) {
         if (stack.isEmpty() || isRenamed(stack)) {
             return null;
         }
-        return line(stack.getHoverName());
+        return translate(stack.getHoverName());
     }
 
     /** Second-language line for an entity, or {@code null} if none should be shown. */
     public static @Nullable Component line(Entity entity) {
+        String translated = translate(entity);
+        return translated == null ? null : style(Component.literal(translated));
+    }
+
+    /** Plain second-language name of an entity, or {@code null} if none should be shown (e.g. name-tagged). */
+    public static @Nullable String translate(Entity entity) {
         if (entity instanceof ItemEntity item) {
-            return line(item.getItem());
+            return translate(item.getItem());
         }
         // Mobs renamed with a name tag keep only the player's name.
         if (entity.hasCustomName()) {
             return null;
         }
-        return line(entity.getName());
+        return translate(entity.getName());
     }
 
     /**
@@ -52,7 +64,7 @@ public final class NameTranslator {
      * as {@link #line(Component)}.
      */
     public static @Nullable String translate(Component text) {
-        if (!MultiLangConfig.enabled()) {
+        if (!MultiLangConfig.enabled() || !MultiLangConfig.hasTargetLanguage()) {
             return null;
         }
         String gameLanguage = Minecraft.getInstance().getLanguageManager().getSelected();

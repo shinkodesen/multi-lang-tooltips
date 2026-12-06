@@ -13,6 +13,7 @@ import net.minecraft.client.resources.language.LanguageInfo;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
@@ -43,6 +44,13 @@ public final class MultiLangConfigScreen {
                 .setDefaultValue(defaults.enabled)
                 .setTooltip(Component.translatable(KEY + "enabled.tooltip"))
                 .setSaveConsumer(value -> edited.enabled = value)
+                .build());
+
+        general.addEntry(entries.startBooleanToggle(Component.translatable(KEY + "hide_main_language"),
+                        edited.hideMainLanguage)
+                .setDefaultValue(defaults.hideMainLanguage)
+                .setTooltip(Component.translatable(KEY + "hide_main_language.tooltip"))
+                .setSaveConsumer(value -> edited.hideMainLanguage = value)
                 .build());
 
         general.addEntry(languageDropdown(entries, edited.targetLanguage)
@@ -83,12 +91,17 @@ public final class MultiLangConfigScreen {
         return builder.build();
     }
 
-    /** A searchable list of every language the game offers, shown as "Español (España)  es_es". */
+    /**
+     * "None" followed by a searchable list of every language the game offers, shown as
+     * "Español (España)  es_es".
+     */
     private static DropdownMenuBuilder<String> languageDropdown(ConfigEntryBuilder entries, String current) {
         Map<String, LanguageInfo> languages = Minecraft.getInstance().getLanguageManager().getLanguages();
-        List<String> codes = languages.keySet().stream()
+        List<String> codes = new ArrayList<>();
+        codes.add(MultiLangConfig.NO_LANGUAGE);
+        languages.keySet().stream()
                 .sorted(Comparator.comparing(code -> label(languages, code).getString(), String.CASE_INSENSITIVE_ORDER))
-                .toList();
+                .forEach(codes::add);
 
         return entries.startDropdownMenu(Component.translatable(KEY + "target_language"),
                         DropdownMenuBuilder.TopCellElementBuilder.of(current,
@@ -97,24 +110,31 @@ public final class MultiLangConfigScreen {
                         DropdownMenuBuilder.CellCreatorBuilder.of(code -> label(languages, code)))
                 .setSelections(codes)
                 .setSuggestionMode(false)
-                .setErrorSupplier(code -> languages.containsKey(code)
+                .setErrorSupplier(code -> MultiLangConfig.NO_LANGUAGE.equals(code) || languages.containsKey(code)
                         ? Optional.empty()
                         : Optional.of(Component.translatable(KEY + "target_language.unknown")));
     }
 
     private static Component label(Map<String, LanguageInfo> languages, String code) {
+        if (MultiLangConfig.NO_LANGUAGE.equals(code)) {
+            return Component.translatable(KEY + "target_language.none");
+        }
         LanguageInfo info = languages.get(code);
         return info == null
                 ? Component.literal(code)
                 : Component.literal(info.toComponent().getString() + "  " + code);
     }
 
-    /** Accepts a language code ("ja_jp") or the label shown in the list. */
+    /** Accepts a language code ("ja_jp"), "none", or the label shown in the list. */
     private static @Nullable String parseLanguage(Map<String, LanguageInfo> languages, String typed) {
         String text = typed.trim();
         String code = text.toLowerCase(Locale.ROOT);
         if (languages.containsKey(code)) {
             return code;
+        }
+        if (code.equals(MultiLangConfig.NO_LANGUAGE)
+                || text.equalsIgnoreCase(label(languages, MultiLangConfig.NO_LANGUAGE).getString())) {
+            return MultiLangConfig.NO_LANGUAGE;
         }
         return languages.keySet().stream()
                 .filter(candidate -> label(languages, candidate).getString().equalsIgnoreCase(text))

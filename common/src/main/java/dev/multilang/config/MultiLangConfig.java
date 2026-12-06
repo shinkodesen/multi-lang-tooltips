@@ -16,7 +16,9 @@ import java.util.Locale;
  * Minecraft's bundled Gson, so the mod works without Cloth Config; Cloth only provides the screen.
  */
 public final class MultiLangConfig {
-    public static final String DEFAULT_LANGUAGE = "es_es";
+    /** Language value meaning "no second language": nothing is loaded and no line is added. */
+    public static final String NO_LANGUAGE = "none";
+    public static final String DEFAULT_LANGUAGE = NO_LANGUAGE;
 
     /** The saved form. Public fields so Gson and the config screen can read and write them. */
     public static final class Data {
@@ -25,6 +27,8 @@ public final class MultiLangConfig {
         public ModifierKey enchantmentKey = ModifierKey.SHIFT;
         public boolean enchantmentHint = false;
         public boolean popupIntegration = true;
+        /** Show tooltip text only in the second language. Flipped in game with a key (default K). */
+        public boolean hideMainLanguage = false;
 
         public Data copy() {
             Data copy = new Data();
@@ -33,6 +37,7 @@ public final class MultiLangConfig {
             copy.enchantmentKey = enchantmentKey;
             copy.enchantmentHint = enchantmentHint;
             copy.popupIntegration = popupIntegration;
+            copy.hideMainLanguage = hideMainLanguage;
             return copy;
         }
 
@@ -101,9 +106,14 @@ public final class MultiLangConfig {
         return data.enabled;
     }
 
-    /** Minecraft language code, e.g. {@code es_es}, {@code ja_jp}, {@code de_de}. */
+    /** Minecraft language code, e.g. {@code es_es}, {@code ja_jp}, {@code de_de}, or {@link #NO_LANGUAGE}. */
     public static String targetLanguage() {
         return data.targetLanguage;
+    }
+
+    /** A second language is chosen (the default is none). */
+    public static boolean hasTargetLanguage() {
+        return !NO_LANGUAGE.equals(data.targetLanguage);
     }
 
     /** Add the second-language line to the "what am I looking at" popup of Jade or WTHIT (when installed). */
@@ -119,5 +129,18 @@ public final class MultiLangConfig {
     /** Show a "Hold Shift for translations" line on enchanted items while the key isn't held. */
     public static boolean enchantmentHint() {
         return data.enchantmentHint;
+    }
+
+    /** Tooltips show the second language in place of the game language. */
+    public static boolean hideMainLanguage() {
+        return data.hideMainLanguage;
+    }
+
+    /** Flips {@link #hideMainLanguage()}, saves, and returns the new value. */
+    public static boolean toggleHideMainLanguage() {
+        Data updated = data.copy();
+        updated.hideMainLanguage = !updated.hideMainLanguage;
+        set(updated);
+        return updated.hideMainLanguage;
     }
 }
