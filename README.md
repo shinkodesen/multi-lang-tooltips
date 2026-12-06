@@ -13,6 +13,10 @@ Espada de diamante      <- added by this mod
 - Items **renamed at an anvil** (including renamed name tags) are left alone.
 - The line is hidden when the second language matches the game language, when no translation
   exists, or when the translation is identical to the original name.
+- With [Jade](https://modrinth.com/mod/jade) installed, the same line appears under the name in
+  Jade's "what am I looking at" popup for blocks, mobs and dropped items. Mobs named with a name tag
+  and renamed containers are left alone. Jade is optional, and the line can be turned off in Jade's
+  plugin settings.
 
 ## Status
 
@@ -31,7 +35,8 @@ The second language is currently hardcoded to Spanish (`es_es`) in
 - [x] Second-language item names in inventory tooltips
 - [ ] Enchantment name translations while holding Shift (configurable key)
 - [ ] Config screen (Cloth Config + Mod Menu) with a language picker
-- [ ] Jade / WTHIT integration for the "what am I looking at" popup (blocks, mobs, dropped items)
+- [x] Jade integration for the "what am I looking at" popup (blocks, mobs, dropped items)
+- [ ] WTHIT integration
 - [ ] 1.20.1 Forge, 1.21.1 Fabric and NeoForge ports
 
 ## Requirements (1.20.1 Fabric)
@@ -39,6 +44,7 @@ The second language is currently hardcoded to Spanish (`es_es`) in
 - Minecraft 1.20.1
 - Fabric Loader 0.18.6 or newer
 - Fabric API
+- Optional: Jade 11.x
 
 The mod is client-only and works on vanilla servers.
 
@@ -62,7 +68,9 @@ official mappings, so the shared code ports across loaders unchanged.
 common/   Loader-independent code (vanilla classes only)
   lang/SecondaryLanguage   Loads the second language's translation table on resource reload
   lang/TextResolver        Resolves a name (including names with arguments) in that language
-  tooltip/TooltipHandler   Decides when to add the line, and adds it
+  lang/NameTranslator      Shared rules: when to show the line for an item, entity or name
+  tooltip/TooltipHandler   Adds the line to inventory tooltips
+  compat/jade/             Jade plugin (loaded by Jade only when it is installed)
   config/MultiLangConfig   Settings (hardcoded for now)
 fabric/   Fabric entrypoint: wires Fabric API events to common
 ```

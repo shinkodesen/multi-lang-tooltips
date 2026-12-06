@@ -6,6 +6,9 @@ dependencies {
     // Only for Fabric's Mixin/annotation classes; no Fabric API in common.
     modImplementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
 
+    // Jade's API package (snownee.jade.api) is the same on every loader, so the plugin lives here.
+    modCompileOnly "maven.modrinth:jade:${rootProject.jade_fabric_version}"
+
     testImplementation platform("org.junit:junit-bom:${rootProject.junit_version}")
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

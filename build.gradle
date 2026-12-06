@@ -23,6 +23,10 @@ subprojects {
 
     repositories {
         mavenCentral()
+        exclusiveContent {
+            forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+            filter { includeGroup 'maven.modrinth' }
+        }
     }
 
     loom {

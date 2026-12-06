@@ -10,7 +10,13 @@
   "entrypoints": {
     "client": [
       "dev.multilang.fabric.MultiLangFabric"
+    ],
+    "jade": [
+      "dev.multilang.compat.jade.MultiLangJadePlugin"
     ]
+  },
+  "suggests": {
+    "jade": "*"
   },
   "depends": {
     "fabricloader": ">=${fabric_loader_version}",
