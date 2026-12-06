@@ -16,7 +16,7 @@ public final class MultiLangJadePlugin implements IWailaPlugin {
     @Override
     public void registerClient(IWailaClientRegistration registration) {
         SecondLanguageNameProvider.registration = registration;
-        registration.registerBlockComponent(SecondLanguageNameProvider.INSTANCE, Block.class);
-        registration.registerEntityComponent(SecondLanguageNameProvider.INSTANCE, Entity.class);
+        registration.registerBlockComponent(SecondLanguageNameProvider.ForBlock.INSTANCE, Block.class);
+        registration.registerEntityComponent(SecondLanguageNameProvider.ForEntity.INSTANCE, Entity.class);
     }
 }

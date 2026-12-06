@@ -7,12 +7,13 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -44,19 +45,20 @@ public final class TooltipHandler {
         if (!MultiLangConfig.enabled() || key == ModifierKey.NEVER) {
             return;
         }
-        Map<Enchantment, Integer> enchantments = EnchantmentHelper.getEnchantments(stack);
+        // Stored enchantments for enchanted books, applied ones for everything else.
+        ItemEnchantments enchantments = EnchantmentHelper.getEnchantmentsForCrafting(stack);
         if (enchantments.isEmpty()) {
             return;
         }
-        // Enchantment lines start with the enchantment's own translation key (then " " + level),
-        // so match on the key. Lines hidden by HideFlags simply aren't in the list.
+        // Enchantment lines start with the enchantment's description (then " " + level), so match
+        // on its translation key. Enchantments hidden from the tooltip simply aren't in the list.
         Set<String> enchantmentKeys = enchantments.keySet().stream()
-                .map(Enchantment::getDescriptionId)
+                .map(enchantment -> translationKey(enchantment.value().description()))
+                .filter(Objects::nonNull)
                 .collect(Collectors.toSet());
         List<Integer> enchantmentLines = new ArrayList<>();
         for (int i = 1; i < lines.size(); i++) {
-            if (lines.get(i).getContents() instanceof TranslatableContents translatable
-                    && enchantmentKeys.contains(translatable.getKey())) {
+            if (enchantmentKeys.contains(translationKey(lines.get(i)))) {
                 enchantmentLines.add(i);
             }
         }
@@ -79,5 +81,9 @@ public final class TooltipHandler {
                         NameTranslator.style(Component.literal(SUFFIX_SEPARATOR + translated))));
             }
         }
+    }
+
+    private static @Nullable String translationKey(Component component) {
+        return component.getContents() instanceof TranslatableContents translatable ? translatable.getKey() : null;
     }
 }

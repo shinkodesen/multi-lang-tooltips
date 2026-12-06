@@ -12,4 +12,3 @@ rootProject.name = 'mc-multi-lang'
 
 include 'common'
 include 'fabric'
-include 'forge'

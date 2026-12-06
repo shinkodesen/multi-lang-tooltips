@@ -3,6 +3,7 @@ package dev.multilang.lang;
 import dev.multilang.config.MultiLangConfig;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.Entity;
@@ -70,8 +71,8 @@ public final class NameTranslator {
         return text.withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC);
     }
 
-    /** Renamed at an anvil (including renamed name tags). 1.21.1: {@code stack.has(DataComponents.CUSTOM_NAME)}. */
+    /** Renamed at an anvil (including renamed name tags). On 1.20.1 this is {@code hasCustomHoverName()}. */
     private static boolean isRenamed(ItemStack stack) {
-        return stack.hasCustomHoverName();
+        return stack.has(DataComponents.CUSTOM_NAME);
     }
 }
