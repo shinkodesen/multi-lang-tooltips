@@ -26,3 +26,6 @@ Thumbs.db
 
 # Logs written by tests and dev runs
 logs/
+
+# JVM crash logs
+hs_err_pid*.log
