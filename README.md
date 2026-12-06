@@ -26,7 +26,7 @@ Espada de diamante      <- added by this mod
 | 1.20.1    | Fabric   | `main`   | Ready (not yet released) |
 | 1.20.1    | Forge    | `main`   | Ready (not yet released) |
 | 1.21.1    | Fabric   | [`1.21.1`](https://github.com/shinkodesen/multi-lang-tooltips/tree/1.21.1) | Ready (not yet released) |
-| 1.21.1    | NeoForge | [`1.21.1`](https://github.com/shinkodesen/multi-lang-tooltips/tree/1.21.1) | Planned     |
+| 1.21.1    | NeoForge | [`1.21.1`](https://github.com/shinkodesen/multi-lang-tooltips/tree/1.21.1) | Ready (not yet released) |
 
 Each Minecraft version lives on its own branch. **This is the `main` branch (1.20.1).**
 
@@ -58,7 +58,7 @@ Without those mods, edit `config/multilang.json` instead. The mod works the same
 - [x] WTHIT integration
 - [x] 1.20.1 Forge port
 - [x] 1.21.1 Fabric port (on the `1.21.1` branch)
-- [ ] 1.21.1 NeoForge port
+- [x] 1.21.1 NeoForge port (on the `1.21.1` branch)
 
 ## Requirements
 
