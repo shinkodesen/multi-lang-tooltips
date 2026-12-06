@@ -23,3 +23,6 @@ bin/
 # OS
 .DS_Store
 Thumbs.db
+
+# Logs written by tests and dev runs
+logs/

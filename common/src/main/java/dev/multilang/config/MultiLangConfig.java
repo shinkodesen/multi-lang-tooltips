@@ -1,39 +1,123 @@
 package dev.multilang.config;
 
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonParseException;
+import dev.multilang.MultiLang;
+import org.jetbrains.annotations.Nullable;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Locale;
+
 /**
- * Milestone 1: hardcoded settings. A later milestone replaces this with a Cloth Config-backed
- * file plus a Mod Menu / Forge config screen; callers only use these getters, so they won't change.
+ * Settings, stored in {@code config/multilang.json}. Saving and loading needs nothing but
+ * Minecraft's bundled Gson, so the mod works without Cloth Config; Cloth only provides the screen.
  */
 public final class MultiLangConfig {
-    private static boolean enabled = true;
-    private static String targetLanguage = "es_es";
-    private static boolean jadeIntegration = true;
-    private static ModifierKey enchantmentKey = ModifierKey.SHIFT;
-    private static boolean enchantmentHint = false;
+    public static final String DEFAULT_LANGUAGE = "es_es";
+
+    /** The saved form. Public fields so Gson and the config screen can read and write them. */
+    public static final class Data {
+        public boolean enabled = true;
+        public String targetLanguage = DEFAULT_LANGUAGE;
+        public ModifierKey enchantmentKey = ModifierKey.SHIFT;
+        public boolean enchantmentHint = false;
+        public boolean jadeIntegration = true;
+
+        public Data copy() {
+            Data copy = new Data();
+            copy.enabled = enabled;
+            copy.targetLanguage = targetLanguage;
+            copy.enchantmentKey = enchantmentKey;
+            copy.enchantmentHint = enchantmentHint;
+            copy.jadeIntegration = jadeIntegration;
+            return copy;
+        }
+
+        /** Repairs hand-edited or outdated files instead of failing. */
+        void validate() {
+            targetLanguage = targetLanguage == null || targetLanguage.isBlank()
+                    ? DEFAULT_LANGUAGE
+                    : targetLanguage.trim().toLowerCase(Locale.ROOT);
+            if (enchantmentKey == null) {
+                enchantmentKey = ModifierKey.SHIFT;
+            }
+        }
+    }
+
+    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+    private static final String FILE_NAME = MultiLang.MOD_ID + ".json";
+
+    private static volatile Data data = new Data();
+    private static @Nullable Path file;
 
     private MultiLangConfig() {}
 
+    /** Called once by each loader's entrypoint, before the first resource reload. */
+    public static void load(Path configDir) {
+        file = configDir.resolve(FILE_NAME);
+        Data loaded = null;
+        if (Files.exists(file)) {
+            try {
+                loaded = GSON.fromJson(Files.readString(file), Data.class);
+            } catch (IOException | JsonParseException e) {
+                MultiLang.LOGGER.error("[{}] Could not read {}, using defaults", MultiLang.MOD_ID, file, e);
+            }
+        }
+        Data result = loaded != null ? loaded : new Data();
+        result.validate();
+        data = result;
+        save(); // writes defaults on first run and fills in options added by newer versions
+    }
+
+    /** Replaces the settings and saves them. */
+    public static void set(Data newData) {
+        Data copy = newData.copy();
+        copy.validate();
+        data = copy;
+        save();
+    }
+
+    /** A copy of the current settings, for editing. */
+    public static Data get() {
+        return data.copy();
+    }
+
+    private static void save() {
+        if (file == null) {
+            return;
+        }
+        try {
+            Files.createDirectories(file.getParent());
+            Files.writeString(file, GSON.toJson(data));
+        } catch (IOException e) {
+            MultiLang.LOGGER.error("[{}] Could not save {}", MultiLang.MOD_ID, file, e);
+        }
+    }
+
     public static boolean enabled() {
-        return enabled;
-    }
-
-    /** Add the second-language line to Jade's "what am I looking at" popup (when Jade is installed). */
-    public static boolean jadeIntegration() {
-        return jadeIntegration;
-    }
-
-    /** Key that reveals enchantment-name translations in item tooltips. */
-    public static ModifierKey enchantmentKey() {
-        return enchantmentKey;
-    }
-
-    /** Show a "Hold Shift for translations" line on enchanted items while the key isn't held. */
-    public static boolean enchantmentHint() {
-        return enchantmentHint;
+        return data.enabled;
     }
 
     /** Minecraft language code, e.g. {@code es_es}, {@code ja_jp}, {@code de_de}. */
     public static String targetLanguage() {
-        return targetLanguage;
+        return data.targetLanguage;
+    }
+
+    /** Add the second-language line to Jade's "what am I looking at" popup (when Jade is installed). */
+    public static boolean jadeIntegration() {
+        return data.jadeIntegration;
+    }
+
+    /** Key that reveals enchantment-name translations in item tooltips. */
+    public static ModifierKey enchantmentKey() {
+        return data.enchantmentKey;
+    }
+
+    /** Show a "Hold Shift for translations" line on enchanted items while the key isn't held. */
+    public static boolean enchantmentHint() {
+        return data.enchantmentHint;
     }
 }
