@@ -8,6 +8,8 @@ public final class MultiLangConfig {
     private static boolean enabled = true;
     private static String targetLanguage = "es_es";
     private static boolean jadeIntegration = true;
+    private static ModifierKey enchantmentKey = ModifierKey.SHIFT;
+    private static boolean enchantmentHint = false;
 
     private MultiLangConfig() {}
 
@@ -18,6 +20,16 @@ public final class MultiLangConfig {
     /** Add the second-language line to Jade's "what am I looking at" popup (when Jade is installed). */
     public static boolean jadeIntegration() {
         return jadeIntegration;
+    }
+
+    /** Key that reveals enchantment-name translations in item tooltips. */
+    public static ModifierKey enchantmentKey() {
+        return enchantmentKey;
+    }
+
+    /** Show a "Hold Shift for translations" line on enchanted items while the key isn't held. */
+    public static boolean enchantmentHint() {
+        return enchantmentHint;
     }
 
     /** Minecraft language code, e.g. {@code es_es}, {@code ja_jp}, {@code de_de}. */

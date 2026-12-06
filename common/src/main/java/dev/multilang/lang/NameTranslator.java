@@ -4,6 +4,7 @@ import dev.multilang.config.MultiLangConfig;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
@@ -41,6 +42,15 @@ public final class NameTranslator {
      * off, the second language is the game language, a translation is missing, or it's identical.
      */
     public static @Nullable Component line(Component name) {
+        String translated = translate(name);
+        return translated == null ? null : style(Component.literal(translated));
+    }
+
+    /**
+     * Plain second-language text for any displayed text, or {@code null} under the same conditions
+     * as {@link #line(Component)}.
+     */
+    public static @Nullable String translate(Component text) {
         if (!MultiLangConfig.enabled()) {
             return null;
         }
@@ -48,11 +58,16 @@ public final class NameTranslator {
         if (gameLanguage.equalsIgnoreCase(MultiLangConfig.targetLanguage())) {
             return null;
         }
-        String translated = TextResolver.resolve(name, SecondaryLanguage::lookup);
-        if (translated == null || translated.isBlank() || translated.equals(name.getString())) {
+        String translated = TextResolver.resolve(text, SecondaryLanguage::lookup);
+        if (translated == null || translated.isBlank() || translated.equals(text.getString())) {
             return null;
         }
-        return Component.literal(translated).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC);
+        return translated;
+    }
+
+    /** The look shared by every second-language text this mod adds. */
+    public static MutableComponent style(MutableComponent text) {
+        return text.withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC);
     }
 
     /** Renamed at an anvil (including renamed name tags). 1.21.1: {@code stack.has(DataComponents.CUSTOM_NAME)}. */
