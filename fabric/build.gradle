@@ -27,9 +27,16 @@ dependencies {
     modImplementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${rootProject.fabric_api_version}"
 
-    // Optional: compiled against, and present in runClient for testing, but not a runtime requirement.
+    // Optional "what am I looking at" mods: compiled against, not runtime requirements.
+    // runClient loads one of them, picked by the dev_overlay property.
     modCompileOnly "maven.modrinth:jade:${rootProject.jade_fabric_version}"
-    modLocalRuntime "maven.modrinth:jade:${rootProject.jade_fabric_version}"
+    modCompileOnly "mcp.mobius.waila:wthit-api:fabric-${rootProject.wthit_version}"
+    if (rootProject.dev_overlay == 'wthit') {
+        modLocalRuntime "mcp.mobius.waila:wthit:fabric-${rootProject.wthit_version}"
+        modLocalRuntime "lol.bai:badpackets:fabric-${rootProject.badpackets_version}"
+    } else {
+        modLocalRuntime "maven.modrinth:jade:${rootProject.jade_fabric_version}"
+    }
 
     // Optional: the config screen needs Cloth Config, and Mod Menu shows the button to open it.
     modCompileOnly("me.shedaniel.cloth:cloth-config-fabric:${rootProject.cloth_config_version}") {

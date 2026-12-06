@@ -25,6 +25,7 @@ subprojects {
         mavenCentral()
         maven { url = 'https://maven.shedaniel.me/' }                 // Cloth Config
         maven { url = 'https://maven.terraformersmc.com/releases/' }  // Mod Menu
+        maven { url = 'https://maven2.bai.lol/' }                     // WTHIT, Bad Packets
         exclusiveContent {
             forRepository { maven { url = 'https://api.modrinth.com/maven' } }
             filter { includeGroup 'maven.modrinth' }

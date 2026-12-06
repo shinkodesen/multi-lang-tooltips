@@ -34,13 +34,13 @@ class MultiLangConfigTest {
         MultiLangConfig.Data data = MultiLangConfig.get();
         data.targetLanguage = "ja_jp";
         data.enchantmentKey = ModifierKey.ALWAYS;
-        data.jadeIntegration = false;
+        data.popupIntegration = false;
         MultiLangConfig.set(data);
 
         MultiLangConfig.load(dir);
         assertEquals("ja_jp", MultiLangConfig.targetLanguage());
         assertEquals(ModifierKey.ALWAYS, MultiLangConfig.enchantmentKey());
-        assertFalse(MultiLangConfig.jadeIntegration());
+        assertFalse(MultiLangConfig.popupIntegration());
     }
 
     @Test

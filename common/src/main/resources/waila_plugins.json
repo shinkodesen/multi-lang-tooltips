@@ -1,0 +1,9 @@
+{
+  "multilang:main": {
+    "entrypoints": {
+      "client": "dev.multilang.compat.wthit.MultiLangWthitPlugin"
+    },
+    "side": "client",
+    "required": []
+  }
+}

@@ -20,6 +20,6 @@
   "multilang.config.modifier_key.never": "Off",
   "multilang.config.enchantment_hint": "Show key hint",
   "multilang.config.enchantment_hint.tooltip": "On enchanted items, show a \"Hold Shift for translations\" line while the key isn't held.",
-  "multilang.config.jade_integration": "Jade popup",
-  "multilang.config.jade_integration.tooltip": "Add the second-language name to Jade's \"what am I looking at\" popup. Only has an effect when Jade is installed."
+  "multilang.config.popup_integration": "Look-at popup (Jade / WTHIT)",
+  "multilang.config.popup_integration.tooltip": "Add the second-language name to the \"what am I looking at\" popup from Jade or WTHIT. Only has an effect when one of them is installed."
 }

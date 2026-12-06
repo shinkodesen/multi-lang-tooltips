@@ -67,11 +67,11 @@ public final class MultiLangConfigScreen {
                 .setSaveConsumer(value -> edited.enchantmentHint = value)
                 .build());
 
-        general.addEntry(entries.startBooleanToggle(Component.translatable(KEY + "jade_integration"),
-                        edited.jadeIntegration)
-                .setDefaultValue(defaults.jadeIntegration)
-                .setTooltip(Component.translatable(KEY + "jade_integration.tooltip"))
-                .setSaveConsumer(value -> edited.jadeIntegration = value)
+        general.addEntry(entries.startBooleanToggle(Component.translatable(KEY + "popup_integration"),
+                        edited.popupIntegration)
+                .setDefaultValue(defaults.popupIntegration)
+                .setTooltip(Component.translatable(KEY + "popup_integration.tooltip"))
+                .setSaveConsumer(value -> edited.popupIntegration = value)
                 .build());
 
         builder.setSavingRunnable(() -> {

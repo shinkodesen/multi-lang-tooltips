@@ -33,14 +33,14 @@ enum SecondLanguageNameProvider implements IBlockComponentProvider, IEntityCompo
 
     @Override
     public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
-        if (MultiLangConfig.jadeIntegration()) {
+        if (MultiLangConfig.popupIntegration()) {
             add(tooltip, blockLine(accessor));
         }
     }
 
     @Override
     public void appendTooltip(ITooltip tooltip, EntityAccessor accessor, IPluginConfig config) {
-        if (MultiLangConfig.jadeIntegration()) {
+        if (MultiLangConfig.popupIntegration()) {
             add(tooltip, NameTranslator.line(accessor.getEntity()));
         }
     }
