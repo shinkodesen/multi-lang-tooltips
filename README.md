@@ -26,7 +26,7 @@ Espada de diamante      <- added by this mod
 | 1.20.1    | Fabric   | `main`   | Ready (not yet released) |
 | 1.20.1    | Forge    | `main`   | Ready (not yet released) |
 | 1.21.1    | Fabric   | `1.21.1` | Ready (not yet released) |
-| 1.21.1    | NeoForge | `1.21.1` | Planned     |
+| 1.21.1    | NeoForge | `1.21.1` | Ready (not yet released) |
 
 Each Minecraft version lives on its own branch. **This is the `1.21.1` branch.**
 
@@ -35,6 +35,7 @@ Each Minecraft version lives on its own branch. **This is the `1.21.1` branch.**
 Open the settings screen (requires [Cloth Config](https://modrinth.com/mod/cloth-config)):
 
 - **Fabric:** Mods → Multi-Lang Tooltips → Configure (also requires [Mod Menu](https://modrinth.com/mod/modmenu))
+- **NeoForge:** Mods → Multi-Lang Tooltips → Config
 
 It has these options:
 
@@ -57,12 +58,15 @@ Without those mods, edit `config/multilang.json` instead. The mod works the same
 - [x] WTHIT integration
 - [x] 1.20.1 Forge port
 - [x] 1.21.1 Fabric port
-- [ ] 1.21.1 NeoForge port
+- [x] 1.21.1 NeoForge port
 
 ## Requirements
 
 **1.21.1 Fabric:** Fabric Loader 0.18.6 or newer, and Fabric API.
 Optional: Jade 15.x or WTHIT 12.x, and Cloth Config 15.x with Mod Menu 11.x for the config screen.
+
+**1.21.1 NeoForge:** NeoForge 21.1 or newer.
+Optional: Jade 15.x or WTHIT 12.x, and Cloth Config 15.x for the config screen.
 
 For 1.20.1 (Fabric and Forge), see the `main` branch.
 
@@ -76,9 +80,11 @@ You need JDK 21 or newer. Gradle is downloaded by the wrapper.
 ./gradlew build              # builds the mod and runs unit tests
 ./gradlew :fabric:runClient  # launches a dev client with the mod (and Jade)
 ./gradlew :fabric:runClient -Pdev_overlay=wthit  # same, with WTHIT instead of Jade
+./gradlew :neoforge:runClient  # NeoForge dev client (also accepts -Pdev_overlay=wthit)
 ```
 
-The mod jar is written to `fabric/build/libs/multilang-fabric-<version>.jar`.
+The mod jars are written to `fabric/build/libs/multilang-fabric-<version>.jar` and
+`neoforge/build/libs/multilang-neoforge-<version>.jar`.
 
 ## Project layout
 
@@ -96,10 +102,10 @@ common/   Loader-independent code (vanilla classes only)
   config/MultiLangConfig   Settings, saved to config/multilang.json
   config/screen/           Cloth Config screen (loaded only when Cloth Config is installed)
 fabric/   Fabric entrypoint (wires Fabric API events to common) and Mod Menu button
+neoforge/ NeoForge entrypoint (wires NeoForge events to common) and mod-list Config button
 ```
 
-Each loader module only connects that loader's events to `common`. A `neoforge/` module will
-follow the same pattern (see `forge/` on `main`).
+Each loader module only connects that loader's events to `common`.
 
 ## License
 
