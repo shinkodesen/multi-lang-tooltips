@@ -9,6 +9,9 @@ dependencies {
     // Jade's API package (snownee.jade.api) is the same on every loader, so the plugin lives here.
     modCompileOnly "maven.modrinth:jade:${rootProject.jade_fabric_version}"
 
+    // WTHIT publishes a Mojang-mapped API for multi-loader common code.
+    compileOnly "mcp.mobius.waila:wthit-api:mojmap-${rootProject.wthit_version}"
+
     // The config screen is built with Cloth Config's loader-independent API; it's optional at runtime.
     modCompileOnly("me.shedaniel.cloth:cloth-config:${rootProject.cloth_config_version}") {
         exclude group: 'net.fabricmc.fabric-api'

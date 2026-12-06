@@ -15,10 +15,9 @@ Espada de diamante      <- added by this mod
   exists, or when the translation is identical to the original name.
 - Hold **Shift** while hovering an enchanted item or book to see each enchantment in the second
   language too: `Sharpness V  ·  Filo V`.
-- With [Jade](https://modrinth.com/mod/jade) installed, the same line appears under the name in
-  Jade's "what am I looking at" popup for blocks, mobs and dropped items. Mobs named with a name tag
-  and renamed containers are left alone. Jade is optional, and the line can be turned off in Jade's
-  plugin settings.
+- With [Jade](https://modrinth.com/mod/jade) or [WTHIT](https://modrinth.com/mod/wthit) installed,
+  the same line appears under the name in their "what am I looking at" popup for blocks, mobs and
+  dropped items. Mobs named with a name tag and renamed containers are left alone. Both are optional.
 
 ## Status
 
@@ -40,7 +39,7 @@ and [Cloth Config](https://modrinth.com/mod/cloth-config)) to set:
 | Second language | Español (`es_es`) | Searchable list of every language the game offers |
 | Enchantment translations | Hold Shift | Hold Shift / Ctrl / Alt, Always, or Off |
 | Show key hint | Off | "Hold Shift for translations" on enchanted items |
-| Jade popup | On | Second-language name in Jade's popup |
+| Look-at popup (Jade / WTHIT) | On | Second-language name in the Jade or WTHIT popup |
 
 Without those mods, edit `config/multilang.json` instead. The mod works the same either way.
 
@@ -50,7 +49,7 @@ Without those mods, edit `config/multilang.json` instead. The mod works the same
 - [x] Enchantment name translations while holding Shift (configurable key)
 - [x] Config screen (Cloth Config + Mod Menu) with a language picker
 - [x] Jade integration for the "what am I looking at" popup (blocks, mobs, dropped items)
-- [ ] WTHIT integration
+- [x] WTHIT integration
 - [ ] 1.20.1 Forge, 1.21.1 Fabric and NeoForge ports
 
 ## Requirements (1.20.1 Fabric)
@@ -58,7 +57,7 @@ Without those mods, edit `config/multilang.json` instead. The mod works the same
 - Minecraft 1.20.1
 - Fabric Loader 0.18.6 or newer
 - Fabric API
-- Optional: Jade 11.x, Cloth Config 11.x and Mod Menu 7.x (for the config screen)
+- Optional: Jade 11.x or WTHIT 8.x, and Cloth Config 11.x with Mod Menu 7.x (for the config screen)
 
 The mod is client-only and works on vanilla servers.
 
@@ -68,7 +67,8 @@ You need JDK 17 or newer. Gradle is downloaded by the wrapper.
 
 ```sh
 ./gradlew build              # builds the mod and runs unit tests
-./gradlew :fabric:runClient  # launches a dev client with the mod
+./gradlew :fabric:runClient  # launches a dev client with the mod (and Jade)
+./gradlew :fabric:runClient -Pdev_overlay=wthit  # same, with WTHIT instead of Jade
 ```
 
 The mod jar is written to `fabric/build/libs/multilang-fabric-<version>.jar`.
@@ -85,6 +85,7 @@ common/   Loader-independent code (vanilla classes only)
   lang/NameTranslator      Shared rules: when to show the line for an item, entity or name
   tooltip/TooltipHandler   Adds the name line and enchantment suffixes to inventory tooltips
   compat/jade/             Jade plugin (loaded by Jade only when it is installed)
+  compat/wthit/            WTHIT plugin (listed in waila_plugins.json, loaded only by WTHIT)
   config/MultiLangConfig   Settings, saved to config/multilang.json
   config/screen/           Cloth Config screen (loaded only when Cloth Config is installed)
 fabric/   Fabric entrypoint (wires Fabric API events to common) and Mod Menu button

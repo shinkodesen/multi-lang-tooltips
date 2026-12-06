@@ -24,7 +24,7 @@ public final class MultiLangConfig {
         public String targetLanguage = DEFAULT_LANGUAGE;
         public ModifierKey enchantmentKey = ModifierKey.SHIFT;
         public boolean enchantmentHint = false;
-        public boolean jadeIntegration = true;
+        public boolean popupIntegration = true;
 
         public Data copy() {
             Data copy = new Data();
@@ -32,7 +32,7 @@ public final class MultiLangConfig {
             copy.targetLanguage = targetLanguage;
             copy.enchantmentKey = enchantmentKey;
             copy.enchantmentHint = enchantmentHint;
-            copy.jadeIntegration = jadeIntegration;
+            copy.popupIntegration = popupIntegration;
             return copy;
         }
 
@@ -106,9 +106,9 @@ public final class MultiLangConfig {
         return data.targetLanguage;
     }
 
-    /** Add the second-language line to Jade's "what am I looking at" popup (when Jade is installed). */
-    public static boolean jadeIntegration() {
-        return data.jadeIntegration;
+    /** Add the second-language line to the "what am I looking at" popup of Jade or WTHIT (when installed). */
+    public static boolean popupIntegration() {
+        return data.popupIntegration;
     }
 
     /** Key that reveals enchantment-name translations in item tooltips. */
