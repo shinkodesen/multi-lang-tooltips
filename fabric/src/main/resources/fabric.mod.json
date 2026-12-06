@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "multilang",
+  "version": "${version}",
+  "name": "Multi-Lang Tooltips",
+  "description": "Shows an item's name in a second language beneath its tooltip name.",
+  "authors": [],
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.multilang.fabric.MultiLangFabric"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=${fabric_loader_version}",
+    "fabric-api": "*",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=17"
+  }
+}

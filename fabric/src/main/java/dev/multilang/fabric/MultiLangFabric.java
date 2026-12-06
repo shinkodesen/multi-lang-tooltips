@@ -1,0 +1,35 @@
+package dev.multilang.fabric;
+
+import dev.multilang.MultiLang;
+import dev.multilang.lang.SecondaryLanguage;
+import dev.multilang.tooltip.TooltipHandler;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
+import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
+import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.resources.ResourceManager;
+
+/** Fabric glue: connects Fabric API events to the loader-independent code in common. */
+public final class MultiLangFabric implements ClientModInitializer {
+    @Override
+    public void onInitializeClient() {
+        MultiLang.init();
+
+        ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(
+                new SimpleSynchronousResourceReloadListener() {
+                    @Override
+                    public ResourceLocation getFabricId() {
+                        return new ResourceLocation(MultiLang.MOD_ID, "secondary_language");
+                    }
+
+                    @Override
+                    public void onResourceManagerReload(ResourceManager resourceManager) {
+                        SecondaryLanguage.reload(resourceManager);
+                    }
+                });
+
+        ItemTooltipCallback.EVENT.register((stack, flag, lines) -> TooltipHandler.onTooltip(stack, lines));
+    }
+}
