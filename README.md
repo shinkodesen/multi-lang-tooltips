@@ -21,12 +21,14 @@ Espada de diamante      <- added by this mod
 
 ## Status
 
-| Minecraft | Loader   | Status      |
-|-----------|----------|-------------|
-| 1.20.1    | Fabric   | Ready (not yet released) |
-| 1.20.1    | Forge    | Ready (not yet released) |
-| 1.21.1    | Fabric   | Planned     |
-| 1.21.1    | NeoForge | Planned     |
+| Minecraft | Loader   | Branch   | Status      |
+|-----------|----------|----------|-------------|
+| 1.20.1    | Fabric   | `main`   | Ready (not yet released) |
+| 1.20.1    | Forge    | `main`   | Ready (not yet released) |
+| 1.21.1    | Fabric   | [`1.21.1`](https://github.com/shinkodesen/multi-lang-tooltips/tree/1.21.1) | Ready (not yet released) |
+| 1.21.1    | NeoForge | [`1.21.1`](https://github.com/shinkodesen/multi-lang-tooltips/tree/1.21.1) | Planned     |
+
+Each Minecraft version lives on its own branch. **This is the `main` branch (1.20.1).**
 
 ## Configuration
 
@@ -55,7 +57,8 @@ Without those mods, edit `config/multilang.json` instead. The mod works the same
 - [x] Jade integration for the "what am I looking at" popup (blocks, mobs, dropped items)
 - [x] WTHIT integration
 - [x] 1.20.1 Forge port
-- [ ] 1.21.1 Fabric and NeoForge ports
+- [x] 1.21.1 Fabric port (on the `1.21.1` branch)
+- [ ] 1.21.1 NeoForge port
 
 ## Requirements
 
