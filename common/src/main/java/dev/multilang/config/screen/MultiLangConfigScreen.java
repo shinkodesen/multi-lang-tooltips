@@ -1,0 +1,124 @@
+package dev.multilang.config.screen;
+
+import dev.multilang.config.ModifierKey;
+import dev.multilang.config.MultiLangConfig;
+import dev.multilang.lang.SecondaryLanguage;
+import me.shedaniel.clothconfig2.api.ConfigBuilder;
+import me.shedaniel.clothconfig2.api.ConfigCategory;
+import me.shedaniel.clothconfig2.api.ConfigEntryBuilder;
+import me.shedaniel.clothconfig2.impl.builders.DropdownMenuBuilder;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.resources.language.LanguageInfo;
+import net.minecraft.network.chat.Component;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.Comparator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Optional;
+
+/**
+ * The settings screen, built with Cloth Config. Only loaded when Cloth Config is installed
+ * (each loader checks before opening it), and shared by every loader.
+ */
+public final class MultiLangConfigScreen {
+    private static final String KEY = "multilang.config.";
+
+    private MultiLangConfigScreen() {}
+
+    public static Screen create(@Nullable Screen parent) {
+        MultiLangConfig.Data defaults = new MultiLangConfig.Data();
+        MultiLangConfig.Data edited = MultiLangConfig.get();
+        String languageBefore = edited.targetLanguage;
+
+        ConfigBuilder builder = ConfigBuilder.create()
+                .setParentScreen(parent)
+                .setTitle(Component.translatable(KEY + "title"));
+        ConfigEntryBuilder entries = builder.entryBuilder();
+        ConfigCategory general = builder.getOrCreateCategory(Component.translatable(KEY + "category.general"));
+
+        general.addEntry(entries.startBooleanToggle(Component.translatable(KEY + "enabled"), edited.enabled)
+                .setDefaultValue(defaults.enabled)
+                .setTooltip(Component.translatable(KEY + "enabled.tooltip"))
+                .setSaveConsumer(value -> edited.enabled = value)
+                .build());
+
+        general.addEntry(languageDropdown(entries, edited.targetLanguage)
+                .setDefaultValue(defaults.targetLanguage)
+                .setTooltip(Component.translatable(KEY + "target_language.tooltip"))
+                .setSaveConsumer(value -> edited.targetLanguage = value)
+                .build());
+
+        general.addEntry(entries.startEnumSelector(Component.translatable(KEY + "enchantment_key"),
+                        ModifierKey.class, edited.enchantmentKey)
+                .setDefaultValue(defaults.enchantmentKey)
+                .setEnumNameProvider(key -> Component.translatable(
+                        KEY + "modifier_key." + key.name().toLowerCase(Locale.ROOT)))
+                .setTooltip(Component.translatable(KEY + "enchantment_key.tooltip"))
+                .setSaveConsumer(value -> edited.enchantmentKey = value)
+                .build());
+
+        general.addEntry(entries.startBooleanToggle(Component.translatable(KEY + "enchantment_hint"),
+                        edited.enchantmentHint)
+                .setDefaultValue(defaults.enchantmentHint)
+                .setTooltip(Component.translatable(KEY + "enchantment_hint.tooltip"))
+                .setSaveConsumer(value -> edited.enchantmentHint = value)
+                .build());
+
+        general.addEntry(entries.startBooleanToggle(Component.translatable(KEY + "jade_integration"),
+                        edited.jadeIntegration)
+                .setDefaultValue(defaults.jadeIntegration)
+                .setTooltip(Component.translatable(KEY + "jade_integration.tooltip"))
+                .setSaveConsumer(value -> edited.jadeIntegration = value)
+                .build());
+
+        builder.setSavingRunnable(() -> {
+            MultiLangConfig.set(edited);
+            if (!MultiLangConfig.targetLanguage().equals(languageBefore)) {
+                SecondaryLanguage.reload(Minecraft.getInstance().getResourceManager());
+            }
+        });
+        return builder.build();
+    }
+
+    /** A searchable list of every language the game offers, shown as "Español (España)  es_es". */
+    private static DropdownMenuBuilder<String> languageDropdown(ConfigEntryBuilder entries, String current) {
+        Map<String, LanguageInfo> languages = Minecraft.getInstance().getLanguageManager().getLanguages();
+        List<String> codes = languages.keySet().stream()
+                .sorted(Comparator.comparing(code -> label(languages, code).getString(), String.CASE_INSENSITIVE_ORDER))
+                .toList();
+
+        return entries.startDropdownMenu(Component.translatable(KEY + "target_language"),
+                        DropdownMenuBuilder.TopCellElementBuilder.of(current,
+                                typed -> parseLanguage(languages, typed),
+                                code -> label(languages, code)),
+                        DropdownMenuBuilder.CellCreatorBuilder.of(code -> label(languages, code)))
+                .setSelections(codes)
+                .setSuggestionMode(false)
+                .setErrorSupplier(code -> languages.containsKey(code)
+                        ? Optional.empty()
+                        : Optional.of(Component.translatable(KEY + "target_language.unknown")));
+    }
+
+    private static Component label(Map<String, LanguageInfo> languages, String code) {
+        LanguageInfo info = languages.get(code);
+        return info == null
+                ? Component.literal(code)
+                : Component.literal(info.toComponent().getString() + "  " + code);
+    }
+
+    /** Accepts a language code ("ja_jp") or the label shown in the list. */
+    private static @Nullable String parseLanguage(Map<String, LanguageInfo> languages, String typed) {
+        String text = typed.trim();
+        String code = text.toLowerCase(Locale.ROOT);
+        if (languages.containsKey(code)) {
+            return code;
+        }
+        return languages.keySet().stream()
+                .filter(candidate -> label(languages, candidate).getString().equalsIgnoreCase(text))
+                .findFirst()
+                .orElse(null);
+    }
+}

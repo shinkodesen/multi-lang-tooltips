@@ -2,5 +2,24 @@
   "config.jade.plugin_multilang.second_language_name": "Second-language name",
   "multilang.tooltip.hold_shift": "Hold Shift for translations",
   "multilang.tooltip.hold_control": "Hold Ctrl for translations",
-  "multilang.tooltip.hold_alt": "Hold Alt for translations"
+  "multilang.tooltip.hold_alt": "Hold Alt for translations",
+
+  "multilang.config.title": "Multi-Lang Tooltips",
+  "multilang.config.category.general": "General",
+  "multilang.config.enabled": "Show second language",
+  "multilang.config.enabled.tooltip": "Show names in the second language. Turn off to hide everything this mod adds.",
+  "multilang.config.target_language": "Second language",
+  "multilang.config.target_language.tooltip": "The language shown under names. Translations come from the game's own language files, so they match the official wording. Nothing is shown while it matches your game language.",
+  "multilang.config.target_language.unknown": "Not a language the game offers",
+  "multilang.config.enchantment_key": "Enchantment translations",
+  "multilang.config.enchantment_key.tooltip": "When to add the second-language name to each enchantment in item tooltips.",
+  "multilang.config.modifier_key.shift": "Hold Shift",
+  "multilang.config.modifier_key.control": "Hold Ctrl",
+  "multilang.config.modifier_key.alt": "Hold Alt",
+  "multilang.config.modifier_key.always": "Always",
+  "multilang.config.modifier_key.never": "Off",
+  "multilang.config.enchantment_hint": "Show key hint",
+  "multilang.config.enchantment_hint.tooltip": "On enchanted items, show a \"Hold Shift for translations\" line while the key isn't held.",
+  "multilang.config.jade_integration": "Jade popup",
+  "multilang.config.jade_integration.tooltip": "Add the second-language name to Jade's \"what am I looking at\" popup. Only has an effect when Jade is installed."
 }

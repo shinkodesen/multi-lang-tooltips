@@ -13,10 +13,15 @@
     ],
     "jade": [
       "dev.multilang.compat.jade.MultiLangJadePlugin"
+    ],
+    "modmenu": [
+      "dev.multilang.fabric.MultiLangModMenu"
     ]
   },
   "suggests": {
-    "jade": "*"
+    "jade": "*",
+    "cloth-config": "*",
+    "modmenu": "*"
   },
   "depends": {
     "fabricloader": ">=${fabric_loader_version}",

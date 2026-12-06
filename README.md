@@ -29,14 +29,26 @@ Espada de diamante      <- added by this mod
 | 1.21.1    | Fabric   | Planned     |
 | 1.21.1    | NeoForge | Planned     |
 
-The second language is currently hardcoded to Spanish (`es_es`) in
-[`MultiLangConfig`](common/src/main/java/dev/multilang/config/MultiLangConfig.java).
+## Configuration
+
+Open **Mods → Multi-Lang Tooltips → Configure** (requires [Mod Menu](https://modrinth.com/mod/modmenu)
+and [Cloth Config](https://modrinth.com/mod/cloth-config)) to set:
+
+| Option | Default | What it does |
+|---|---|---|
+| Show second language | On | Turns everything this mod adds on or off |
+| Second language | Español (`es_es`) | Searchable list of every language the game offers |
+| Enchantment translations | Hold Shift | Hold Shift / Ctrl / Alt, Always, or Off |
+| Show key hint | Off | "Hold Shift for translations" on enchanted items |
+| Jade popup | On | Second-language name in Jade's popup |
+
+Without those mods, edit `config/multilang.json` instead. The mod works the same either way.
 
 ### Roadmap
 
 - [x] Second-language item names in inventory tooltips
-- [x] Enchantment name translations while holding Shift (key set in `MultiLangConfig` for now)
-- [ ] Config screen (Cloth Config + Mod Menu) with a language picker
+- [x] Enchantment name translations while holding Shift (configurable key)
+- [x] Config screen (Cloth Config + Mod Menu) with a language picker
 - [x] Jade integration for the "what am I looking at" popup (blocks, mobs, dropped items)
 - [ ] WTHIT integration
 - [ ] 1.20.1 Forge, 1.21.1 Fabric and NeoForge ports
@@ -46,7 +58,7 @@ The second language is currently hardcoded to Spanish (`es_es`) in
 - Minecraft 1.20.1
 - Fabric Loader 0.18.6 or newer
 - Fabric API
-- Optional: Jade 11.x
+- Optional: Jade 11.x, Cloth Config 11.x and Mod Menu 7.x (for the config screen)
 
 The mod is client-only and works on vanilla servers.
 
@@ -73,8 +85,9 @@ common/   Loader-independent code (vanilla classes only)
   lang/NameTranslator      Shared rules: when to show the line for an item, entity or name
   tooltip/TooltipHandler   Adds the name line and enchantment suffixes to inventory tooltips
   compat/jade/             Jade plugin (loaded by Jade only when it is installed)
-  config/MultiLangConfig   Settings (hardcoded for now)
-fabric/   Fabric entrypoint: wires Fabric API events to common
+  config/MultiLangConfig   Settings, saved to config/multilang.json
+  config/screen/           Cloth Config screen (loaded only when Cloth Config is installed)
+fabric/   Fabric entrypoint (wires Fabric API events to common) and Mod Menu button
 ```
 
 New loaders get their own module (`forge/`, `neoforge/`) that only connects that loader's events
