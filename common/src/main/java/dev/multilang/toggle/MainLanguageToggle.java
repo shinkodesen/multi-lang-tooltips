@@ -11,16 +11,15 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen;
 import net.minecraft.client.gui.screens.inventory.BookEditScreen;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
 
 /**
- * The "hide/show game language" key (K by default, rebindable in Controls). Each loader registers
+ * The "hide/show game language" key (unbound by default; set it in Controls). Each loader registers
  * {@link #KEY} and calls {@link #onClientTick()} every tick and {@link #onScreenKeyPressed} for key
  * presses inside screens, so the key also works while an inventory is open.
  */
 public final class MainLanguageToggle {
     public static final KeyMapping KEY = new KeyMapping("key.multilang.toggle_main_language",
-            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, "key.categories.multilang");
+            InputConstants.Type.KEYSYM, InputConstants.UNKNOWN.getValue(), "key.categories.multilang");
 
     private MainLanguageToggle() {}
 
