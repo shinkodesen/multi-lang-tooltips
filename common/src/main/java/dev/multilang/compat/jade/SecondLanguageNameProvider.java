@@ -15,41 +15,71 @@ import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.IEntityComponentProvider;
 import snownee.jade.api.ITooltip;
 import snownee.jade.api.IWailaClientRegistration;
+import snownee.jade.api.JadeIds;
 import snownee.jade.api.config.IPluginConfig;
 
-/** Adds the second-language name directly beneath the name in Jade's popup, for blocks and entities. */
-enum SecondLanguageNameProvider implements IBlockComponentProvider, IEntityComponentProvider {
-    INSTANCE;
-
-    static final ResourceLocation UID = new ResourceLocation(MultiLang.MOD_ID, "second_language_name");
+/**
+ * Adds the second-language name directly beneath the name in Jade's popup. Jade 15 types its
+ * providers per target, so there's one for blocks and one for entities, sharing an id (as Jade's own do).
+ */
+final class SecondLanguageNameProvider {
+    static final ResourceLocation UID = ResourceLocation.fromNamespaceAndPath(MultiLang.MOD_ID, "second_language_name");
 
     /** Jade's own object-name provider uses -10100; run right after it so our line sits beneath. */
     private static final int PRIORITY = -10099;
 
-    /** Jade's server-data key for a container renamed at an anvil (e.g. a named chest). */
-    private static final String JADE_GIVEN_NAME = "givenName";
-
     static @Nullable IWailaClientRegistration registration;
 
-    @Override
-    public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
-        if (MultiLangConfig.popupIntegration()) {
-            add(tooltip, blockLine(accessor));
+    private SecondLanguageNameProvider() {}
+
+    enum ForBlock implements IBlockComponentProvider {
+        INSTANCE;
+
+        @Override
+        public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
+            if (MultiLangConfig.popupIntegration()) {
+                add(tooltip, blockLine(accessor));
+            }
+        }
+
+        @Override
+        public ResourceLocation getUid() {
+            return UID;
+        }
+
+        @Override
+        public int getDefaultPriority() {
+            return PRIORITY;
         }
     }
 
-    @Override
-    public void appendTooltip(ITooltip tooltip, EntityAccessor accessor, IPluginConfig config) {
-        if (MultiLangConfig.popupIntegration()) {
-            add(tooltip, NameTranslator.line(accessor.getEntity()));
+    enum ForEntity implements IEntityComponentProvider {
+        INSTANCE;
+
+        @Override
+        public void appendTooltip(ITooltip tooltip, EntityAccessor accessor, IPluginConfig config) {
+            if (MultiLangConfig.popupIntegration()) {
+                add(tooltip, NameTranslator.line(accessor.getEntity()));
+            }
+        }
+
+        @Override
+        public ResourceLocation getUid() {
+            return UID;
+        }
+
+        @Override
+        public int getDefaultPriority() {
+            return PRIORITY;
         }
     }
 
-    /** Picks the same name Jade shows (see Jade's ObjectNameProvider), then translates it. */
+    /** Picks the same name Jade shows (see Jade's ObjectNameProvider.ForBlock), then translates it. */
     private static @Nullable Component blockLine(BlockAccessor accessor) {
+        // Jade sends a renamed container's name (e.g. a named chest) under its object-name id.
         CompoundTag serverData = accessor.getServerData();
-        if (serverData != null && serverData.contains(JADE_GIVEN_NAME)) {
-            return null; // renamed by the player
+        if (serverData != null && serverData.contains(JadeIds.CORE_OBJECT_NAME.toString())) {
+            return null;
         }
         if (accessor.isFakeBlock()) {
             return NameTranslator.line(accessor.getFakeBlock());
@@ -68,15 +98,5 @@ enum SecondLanguageNameProvider implements IBlockComponentProvider, IEntityCompo
         if (line != null) {
             tooltip.add(line);
         }
-    }
-
-    @Override
-    public ResourceLocation getUid() {
-        return UID;
-    }
-
-    @Override
-    public int getDefaultPriority() {
-        return PRIORITY;
     }
 }

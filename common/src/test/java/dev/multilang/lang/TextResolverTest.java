@@ -62,7 +62,7 @@ class TextResolverTest {
 
     @Test
     void enchantmentWithLevel() {
-        // Built the same way as Enchantment.getFullname in 1.20.1.
+        // Built the same way as Enchantment.getFullname: description, a space, then the level.
         assertEquals("Filo V", resolve(Component.translatable("enchantment.minecraft.sharpness")
                 .append(" ").append(Component.translatable("enchantment.level.5"))));
     }

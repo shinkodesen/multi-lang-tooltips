@@ -22,7 +22,7 @@ public final class MultiLangFabric implements ClientModInitializer {
                 new SimpleSynchronousResourceReloadListener() {
                     @Override
                     public ResourceLocation getFabricId() {
-                        return new ResourceLocation(MultiLang.MOD_ID, "secondary_language");
+                        return ResourceLocation.fromNamespaceAndPath(MultiLang.MOD_ID, "secondary_language");
                     }
 
                     @Override
@@ -31,6 +31,6 @@ public final class MultiLangFabric implements ClientModInitializer {
                     }
                 });
 
-        ItemTooltipCallback.EVENT.register((stack, flag, lines) -> TooltipHandler.onTooltip(stack, lines));
+        ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> TooltipHandler.onTooltip(stack, lines));
     }
 }
