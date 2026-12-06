@@ -3,6 +3,7 @@ package dev.multilang.neoforge;
 import dev.multilang.MultiLang;
 import dev.multilang.config.screen.MultiLangConfigScreen;
 import dev.multilang.lang.SecondaryLanguage;
+import dev.multilang.toggle.MainLanguageToggle;
 import dev.multilang.tooltip.TooltipHandler;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.neoforged.api.distmarker.Dist;
@@ -11,7 +12,10 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
@@ -33,6 +37,11 @@ public final class MultiLangNeoForge {
 
         NeoForge.EVENT_BUS.addListener((ItemTooltipEvent event) ->
                 TooltipHandler.onTooltip(event.getItemStack(), event.getToolTip()));
+
+        modBus.addListener((RegisterKeyMappingsEvent event) -> event.register(MainLanguageToggle.KEY));
+        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> MainLanguageToggle.onClientTick());
+        NeoForge.EVENT_BUS.addListener((ScreenEvent.KeyPressed.Post event) ->
+                MainLanguageToggle.onScreenKeyPressed(event.getScreen(), event.getKeyCode(), event.getScanCode()));
 
         // "Config" button in NeoForge's mod list. The screen is drawn by Cloth Config, so only offer it then.
         if (ModList.get().isLoaded(CLOTH_CONFIG)) {

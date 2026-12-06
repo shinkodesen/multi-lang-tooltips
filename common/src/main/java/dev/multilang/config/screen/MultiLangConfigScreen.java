@@ -45,6 +45,13 @@ public final class MultiLangConfigScreen {
                 .setSaveConsumer(value -> edited.enabled = value)
                 .build());
 
+        general.addEntry(entries.startBooleanToggle(Component.translatable(KEY + "hide_main_language"),
+                        edited.hideMainLanguage)
+                .setDefaultValue(defaults.hideMainLanguage)
+                .setTooltip(Component.translatable(KEY + "hide_main_language.tooltip"))
+                .setSaveConsumer(value -> edited.hideMainLanguage = value)
+                .build());
+
         general.addEntry(languageDropdown(entries, edited.targetLanguage)
                 .setDefaultValue(defaults.targetLanguage)
                 .setTooltip(Component.translatable(KEY + "target_language.tooltip"))
