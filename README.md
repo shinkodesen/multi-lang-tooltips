@@ -69,3 +69,7 @@ fabric/   Fabric entrypoint: wires Fabric API events to common
 
 New loaders get their own module (`forge/`, `neoforge/`) that only connects that loader's events
 to `common`.
+
+## License
+
+[MIT](LICENSE)
