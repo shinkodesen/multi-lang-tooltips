@@ -11,13 +11,18 @@ import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.EntityAccessor;
+import snownee.jade.api.Identifiers;
 import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.IEntityComponentProvider;
 import snownee.jade.api.ITooltip;
 import snownee.jade.api.IWailaClientRegistration;
 import snownee.jade.api.config.IPluginConfig;
+import snownee.jade.api.theme.IThemeHelper;
 
-/** Adds the second-language name directly beneath the name in Jade's popup, for blocks and entities. */
+/**
+ * Adds the second-language name directly beneath the name in Jade's popup, for blocks and entities.
+ * With the game language hidden, it replaces the name instead.
+ */
 enum SecondLanguageNameProvider implements IBlockComponentProvider, IEntityComponentProvider {
     INSTANCE;
 
@@ -34,39 +39,46 @@ enum SecondLanguageNameProvider implements IBlockComponentProvider, IEntityCompo
     @Override
     public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
         if (MultiLangConfig.popupIntegration()) {
-            add(tooltip, blockLine(accessor));
+            show(tooltip, blockName(accessor));
         }
     }
 
     @Override
     public void appendTooltip(ITooltip tooltip, EntityAccessor accessor, IPluginConfig config) {
         if (MultiLangConfig.popupIntegration()) {
-            add(tooltip, NameTranslator.line(accessor.getEntity()));
+            show(tooltip, NameTranslator.translate(accessor.getEntity()));
         }
     }
 
     /** Picks the same name Jade shows (see Jade's ObjectNameProvider), then translates it. */
-    private static @Nullable Component blockLine(BlockAccessor accessor) {
+    private static @Nullable String blockName(BlockAccessor accessor) {
         CompoundTag serverData = accessor.getServerData();
         if (serverData != null && serverData.contains(JADE_GIVEN_NAME)) {
             return null; // renamed by the player
         }
         if (accessor.isFakeBlock()) {
-            return NameTranslator.line(accessor.getFakeBlock());
+            return NameTranslator.translate(accessor.getFakeBlock());
         }
         ItemStack picked = accessor.getPickedResult();
         if (registration != null && registration.shouldPick(accessor.getBlockState()) && !picked.isEmpty()) {
-            return NameTranslator.line(picked);
+            return NameTranslator.translate(picked);
         }
         if (I18n.exists(accessor.getBlock().getDescriptionId())) {
-            return NameTranslator.line(accessor.getBlock().getName());
+            return NameTranslator.translate(accessor.getBlock().getName());
         }
-        return picked.isEmpty() ? null : NameTranslator.line(picked);
+        return picked.isEmpty() ? null : NameTranslator.translate(picked);
     }
 
-    private static void add(ITooltip tooltip, @Nullable Component line) {
-        if (line != null) {
-            tooltip.add(line);
+    private static void show(ITooltip tooltip, @Nullable String translated) {
+        if (translated == null) {
+            return;
+        }
+        if (MultiLangConfig.hideMainLanguage()) {
+            // Jade tags each element with the provider that added it, so this finds its name line.
+            tooltip.remove(Identifiers.CORE_OBJECT_NAME);
+            tooltip.add(0, IThemeHelper.get().title(translated), Identifiers.CORE_OBJECT_NAME);
+        } else {
+            tooltip.add(NameTranslator.style(Component.literal(translated)));
         }
     }
 

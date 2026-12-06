@@ -35,12 +35,26 @@ class MultiLangConfigTest {
         data.targetLanguage = "ja_jp";
         data.enchantmentKey = ModifierKey.ALWAYS;
         data.popupIntegration = false;
+        data.hideMainLanguage = true;
         MultiLangConfig.set(data);
 
         MultiLangConfig.load(dir);
         assertEquals("ja_jp", MultiLangConfig.targetLanguage());
         assertEquals(ModifierKey.ALWAYS, MultiLangConfig.enchantmentKey());
         assertFalse(MultiLangConfig.popupIntegration());
+        assertTrue(MultiLangConfig.hideMainLanguage());
+    }
+
+    @Test
+    void toggleHideMainLanguageFlipsAndSaves() {
+        MultiLangConfig.load(dir);
+        assertFalse(MultiLangConfig.hideMainLanguage());
+        assertTrue(MultiLangConfig.toggleHideMainLanguage());
+
+        MultiLangConfig.load(dir);
+        assertTrue(MultiLangConfig.hideMainLanguage());
+        assertFalse(MultiLangConfig.toggleHideMainLanguage());
+        assertFalse(MultiLangConfig.hideMainLanguage());
     }
 
     @Test

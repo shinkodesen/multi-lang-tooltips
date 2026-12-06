@@ -15,6 +15,10 @@ Espada de diamante      <- added by this mod
   exists, or when the translation is identical to the original name.
 - Hold **Shift** while hovering an enchanted item or book to see each enchantment in the second
   language too: `Sharpness V  ·  Filo V`.
+- Press **K** (rebindable under Controls → Multi-Lang Tooltips) to hide the game language: item and
+  enchantment names in tooltips, and the name in the Jade or WTHIT popup, then show only in the
+  second language. Press it again to show both.
+  It works in the inventory too, and is ignored while typing in a text field.
 - With [Jade](https://modrinth.com/mod/jade) or [WTHIT](https://modrinth.com/mod/wthit) installed,
   the same line appears under the name in their "what am I looking at" popup for blocks, mobs and
   dropped items. Mobs named with a name tag and renamed containers are left alone. Both are optional.
@@ -42,6 +46,7 @@ It has these options:
 | Option | Default | What it does |
 |---|---|---|
 | Show second language | On | Turns everything this mod adds on or off |
+| Second language only | Off | Tooltips show names only in the second language (toggle in game with K) |
 | Second language | Español (`es_es`) | Searchable list of every language the game offers |
 | Enchantment translations | Hold Shift | Hold Shift / Ctrl / Alt, Always, or Off |
 | Show key hint | Off | "Hold Shift for translations" on enchanted items |
@@ -59,6 +64,7 @@ Without those mods, edit `config/multilang.json` instead. The mod works the same
 - [x] 1.20.1 Forge port
 - [x] 1.21.1 Fabric port (on the `1.21.1` branch)
 - [x] 1.21.1 NeoForge port (on the `1.21.1` branch)
+- [x] Key to hide the game language in tooltips
 
 ## Requirements
 
@@ -95,6 +101,7 @@ common/   Loader-independent code (vanilla classes only)
   lang/TextResolver        Resolves a name (including names with arguments) in that language
   lang/NameTranslator      Shared rules: when to show the line for an item, entity or name
   tooltip/TooltipHandler   Adds the name line and enchantment suffixes to inventory tooltips
+  toggle/MainLanguageToggle  The key that hides or shows the game language in tooltips
   compat/jade/             Jade plugin (loaded by Jade only when it is installed)
   compat/wthit/            WTHIT plugin (listed in waila_plugins.json, loaded only by WTHIT)
   config/MultiLangConfig   Settings, saved to config/multilang.json

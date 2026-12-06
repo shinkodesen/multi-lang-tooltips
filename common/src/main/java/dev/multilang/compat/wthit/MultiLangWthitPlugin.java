@@ -10,6 +10,8 @@ import mcp.mobius.waila.api.IEntityComponentProvider;
 import mcp.mobius.waila.api.IPluginConfig;
 import mcp.mobius.waila.api.ITooltip;
 import mcp.mobius.waila.api.IWailaClientPlugin;
+import mcp.mobius.waila.api.IWailaConfig;
+import mcp.mobius.waila.api.WailaConstants;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
@@ -40,29 +42,42 @@ public final class MultiLangWthitPlugin implements IWailaClientPlugin {
         @Override
         public void appendHead(ITooltip tooltip, IBlockAccessor accessor, IPluginConfig config) {
             if (MultiLangConfig.popupIntegration()) {
-                add(tooltip, blockLine(accessor));
+                String translated = blockName(accessor);
+                show(tooltip, translated, translated == null ? null
+                        : IWailaConfig.get().getFormatter().blockName(translated));
             }
         }
 
         @Override
         public void appendHead(ITooltip tooltip, IEntityAccessor accessor, IPluginConfig config) {
             if (MultiLangConfig.popupIntegration()) {
-                add(tooltip, NameTranslator.line((Entity) accessor.getEntity()));
+                String translated = NameTranslator.translate((Entity) accessor.getEntity());
+                show(tooltip, translated, translated == null ? null
+                        : IWailaConfig.get().getFormatter().entityName(translated));
             }
         }
 
         /** WTHIT shows the block's own name (see its core BlockProvider), so translate that. */
-        private static @Nullable Component blockLine(IBlockAccessor accessor) {
+        private static @Nullable String blockName(IBlockAccessor accessor) {
             CompoundTag data = accessor.getData().raw();
             if (data.contains(WTHIT_CUSTOM_NAME)) {
                 return null; // renamed by the player
             }
-            return NameTranslator.line(accessor.getBlock().getName());
+            return NameTranslator.translate(accessor.getBlock().getName());
         }
 
-        private static void add(ITooltip tooltip, @Nullable Component line) {
-            if (line != null) {
-                tooltip.addLine(line);
+        /**
+         * Adds the translation beneath the name or, with the game language hidden, puts it in the
+         * name line itself (styled the way WTHIT styles names).
+         */
+        private static void show(ITooltip tooltip, @Nullable String translated, @Nullable Component asName) {
+            if (translated == null || asName == null) {
+                return;
+            }
+            if (MultiLangConfig.hideMainLanguage()) {
+                tooltip.setLine(WailaConstants.OBJECT_NAME_TAG, asName);
+            } else {
+                tooltip.addLine(NameTranslator.style(Component.literal(translated)));
             }
         }
     }

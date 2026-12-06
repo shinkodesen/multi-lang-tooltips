@@ -25,6 +25,8 @@ public final class MultiLangConfig {
         public ModifierKey enchantmentKey = ModifierKey.SHIFT;
         public boolean enchantmentHint = false;
         public boolean popupIntegration = true;
+        /** Show tooltip text only in the second language. Flipped in game with a key (default K). */
+        public boolean hideMainLanguage = false;
 
         public Data copy() {
             Data copy = new Data();
@@ -33,6 +35,7 @@ public final class MultiLangConfig {
             copy.enchantmentKey = enchantmentKey;
             copy.enchantmentHint = enchantmentHint;
             copy.popupIntegration = popupIntegration;
+            copy.hideMainLanguage = hideMainLanguage;
             return copy;
         }
 
@@ -119,5 +122,18 @@ public final class MultiLangConfig {
     /** Show a "Hold Shift for translations" line on enchanted items while the key isn't held. */
     public static boolean enchantmentHint() {
         return data.enchantmentHint;
+    }
+
+    /** Tooltips show the second language in place of the game language. */
+    public static boolean hideMainLanguage() {
+        return data.hideMainLanguage;
+    }
+
+    /** Flips {@link #hideMainLanguage()}, saves, and returns the new value. */
+    public static boolean toggleHideMainLanguage() {
+        Data updated = data.copy();
+        updated.hideMainLanguage = !updated.hideMainLanguage;
+        set(updated);
+        return updated.hideMainLanguage;
     }
 }
