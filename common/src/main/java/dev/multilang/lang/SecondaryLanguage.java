@@ -19,6 +19,10 @@ public final class SecondaryLanguage {
     private SecondaryLanguage() {}
 
     public static void reload(ResourceManager resourceManager) {
+        if (!MultiLangConfig.hasTargetLanguage()) {
+            language = null;
+            return;
+        }
         String code = MultiLangConfig.targetLanguage();
         try {
             // Only the target language, without en_us underneath, so missing keys stay missing.

@@ -3,6 +3,9 @@
 A client-side Minecraft mod that shows an item's name in a **second language** directly beneath its
 name in the inventory tooltip. It's useful for learning a language while you play.
 
+No second language is set at first: pick one in the settings screen (or set `targetLanguage` in
+`config/multilang.json`, e.g. `"es_es"`).
+
 ```
 Diamond Sword
 Espada de diamante      <- added by this mod
@@ -15,9 +18,9 @@ Espada de diamante      <- added by this mod
   exists, or when the translation is identical to the original name.
 - Hold **Shift** while hovering an enchanted item or book to see each enchantment in the second
   language too: `Sharpness V  ·  Filo V`.
-- Press **K** (rebindable under Controls → Multi-Lang Tooltips) to hide the game language: item and
-  enchantment names in tooltips, and the name in the Jade or WTHIT popup, then show only in the
-  second language. Press it again to show both.
+- Bind **Hide/show game language** (under Controls → Multi-Lang Tooltips; unbound by default) and
+  press it to hide the game language: item and enchantment names in tooltips, and the name in the
+  Jade or WTHIT popup, then show only in the second language. Press it again to show both.
   It works in the inventory too, and is ignored while typing in a text field.
 - With [Jade](https://modrinth.com/mod/jade) or [WTHIT](https://modrinth.com/mod/wthit) installed,
   the same line appears under the name in their "what am I looking at" popup for blocks, mobs and
@@ -46,8 +49,8 @@ It has these options:
 | Option | Default | What it does |
 |---|---|---|
 | Show second language | On | Turns everything this mod adds on or off |
-| Second language only | Off | Tooltips show names only in the second language (toggle in game with K) |
-| Second language | Español (`es_es`) | Searchable list of every language the game offers |
+| Second language only | Off | Tooltips show names only in the second language (or bind a key to toggle it) |
+| Second language | None | "None" or a searchable list of every language the game offers |
 | Enchantment translations | Hold Shift | Hold Shift / Ctrl / Alt, Always, or Off |
 | Show key hint | Off | "Hold Shift for translations" on enchanted items |
 | Look-at popup (Jade / WTHIT) | On | Second-language name in the Jade or WTHIT popup |
