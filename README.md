@@ -13,6 +13,8 @@ Espada de diamante      <- added by this mod
 - Items **renamed at an anvil** (including renamed name tags) are left alone.
 - The line is hidden when the second language matches the game language, when no translation
   exists, or when the translation is identical to the original name.
+- Hold **Shift** while hovering an enchanted item or book to see each enchantment in the second
+  language too: `Sharpness V  ·  Filo V`.
 - With [Jade](https://modrinth.com/mod/jade) installed, the same line appears under the name in
   Jade's "what am I looking at" popup for blocks, mobs and dropped items. Mobs named with a name tag
   and renamed containers are left alone. Jade is optional, and the line can be turned off in Jade's
@@ -33,7 +35,7 @@ The second language is currently hardcoded to Spanish (`es_es`) in
 ### Roadmap
 
 - [x] Second-language item names in inventory tooltips
-- [ ] Enchantment name translations while holding Shift (configurable key)
+- [x] Enchantment name translations while holding Shift (key set in `MultiLangConfig` for now)
 - [ ] Config screen (Cloth Config + Mod Menu) with a language picker
 - [x] Jade integration for the "what am I looking at" popup (blocks, mobs, dropped items)
 - [ ] WTHIT integration
@@ -69,7 +71,7 @@ common/   Loader-independent code (vanilla classes only)
   lang/SecondaryLanguage   Loads the second language's translation table on resource reload
   lang/TextResolver        Resolves a name (including names with arguments) in that language
   lang/NameTranslator      Shared rules: when to show the line for an item, entity or name
-  tooltip/TooltipHandler   Adds the line to inventory tooltips
+  tooltip/TooltipHandler   Adds the name line and enchantment suffixes to inventory tooltips
   compat/jade/             Jade plugin (loaded by Jade only when it is installed)
   config/MultiLangConfig   Settings (hardcoded for now)
 fabric/   Fabric entrypoint: wires Fabric API events to common

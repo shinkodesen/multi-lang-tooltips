@@ -14,7 +14,9 @@ class TextResolverTest {
             "block.minecraft.player_head.named", "Cabeza de %s",
             "test.positional", "%2$s y %1$s al 100%%",
             "test.nested", "Poción de %s",
-            "effect.minecraft.speed", "velocidad");
+            "effect.minecraft.speed", "velocidad",
+            "enchantment.minecraft.sharpness", "Filo",
+            "enchantment.level.5", "V");
 
     private static String resolve(Component component) {
         return TextResolver.resolve(component, ES::get);
@@ -56,6 +58,19 @@ class TextResolverTest {
     void literalWithTranslatableSibling() {
         assertEquals("[Espada de diamante]", resolve(Component.literal("[")
                 .append(Component.translatable("item.minecraft.diamond_sword")).append("]")));
+    }
+
+    @Test
+    void enchantmentWithLevel() {
+        // Built the same way as Enchantment.getFullname in 1.20.1.
+        assertEquals("Filo V", resolve(Component.translatable("enchantment.minecraft.sharpness")
+                .append(" ").append(Component.translatable("enchantment.level.5"))));
+    }
+
+    @Test
+    void enchantmentWithMissingLevelReturnsNull() {
+        assertNull(resolve(Component.translatable("enchantment.minecraft.sharpness")
+                .append(" ").append(Component.translatable("enchantment.level.11"))));
     }
 
     @Test
