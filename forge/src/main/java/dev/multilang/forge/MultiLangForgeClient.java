@@ -3,10 +3,14 @@ package dev.multilang.forge;
 import dev.multilang.MultiLang;
 import dev.multilang.config.screen.MultiLangConfigScreen;
 import dev.multilang.lang.SecondaryLanguage;
+import dev.multilang.toggle.MainLanguageToggle;
 import dev.multilang.tooltip.TooltipHandler;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraftforge.client.ConfigScreenHandler;
 import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
+import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import net.minecraftforge.client.event.ScreenEvent;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -30,6 +34,15 @@ final class MultiLangForgeClient {
 
         MinecraftForge.EVENT_BUS.addListener((ItemTooltipEvent event) ->
                 TooltipHandler.onTooltip(event.getItemStack(), event.getToolTip()));
+
+        modBus.addListener((RegisterKeyMappingsEvent event) -> event.register(MainLanguageToggle.KEY));
+        MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent event) -> {
+            if (event.phase == TickEvent.Phase.END) {
+                MainLanguageToggle.onClientTick();
+            }
+        });
+        MinecraftForge.EVENT_BUS.addListener((ScreenEvent.KeyPressed.Post event) ->
+                MainLanguageToggle.onScreenKeyPressed(event.getScreen(), event.getKeyCode(), event.getScanCode()));
 
         // "Config" button in Forge's mod list. The screen is drawn by Cloth Config, so only offer it then.
         if (ModList.get().isLoaded(CLOTH_CONFIG)) {
