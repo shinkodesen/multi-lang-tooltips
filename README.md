@@ -23,15 +23,19 @@ Espada de diamante      <- added by this mod
 
 | Minecraft | Loader   | Status      |
 |-----------|----------|-------------|
-| 1.20.1    | Fabric   | In progress |
-| 1.20.1    | Forge    | Planned     |
+| 1.20.1    | Fabric   | Ready (not yet released) |
+| 1.20.1    | Forge    | Ready (not yet released) |
 | 1.21.1    | Fabric   | Planned     |
 | 1.21.1    | NeoForge | Planned     |
 
 ## Configuration
 
-Open **Mods → Multi-Lang Tooltips → Configure** (requires [Mod Menu](https://modrinth.com/mod/modmenu)
-and [Cloth Config](https://modrinth.com/mod/cloth-config)) to set:
+Open the settings screen (requires [Cloth Config](https://modrinth.com/mod/cloth-config)):
+
+- **Fabric:** Mods → Multi-Lang Tooltips → Configure (also requires [Mod Menu](https://modrinth.com/mod/modmenu))
+- **Forge:** Mods → Multi-Lang Tooltips → Config
+
+It has these options:
 
 | Option | Default | What it does |
 |---|---|---|
@@ -50,16 +54,18 @@ Without those mods, edit `config/multilang.json` instead. The mod works the same
 - [x] Config screen (Cloth Config + Mod Menu) with a language picker
 - [x] Jade integration for the "what am I looking at" popup (blocks, mobs, dropped items)
 - [x] WTHIT integration
-- [ ] 1.20.1 Forge, 1.21.1 Fabric and NeoForge ports
+- [x] 1.20.1 Forge port
+- [ ] 1.21.1 Fabric and NeoForge ports
 
-## Requirements (1.20.1 Fabric)
+## Requirements
 
-- Minecraft 1.20.1
-- Fabric Loader 0.18.6 or newer
-- Fabric API
-- Optional: Jade 11.x or WTHIT 8.x, and Cloth Config 11.x with Mod Menu 7.x (for the config screen)
+**1.20.1 Fabric:** Fabric Loader 0.18.6 or newer, and Fabric API.
+Optional: Jade 11.x or WTHIT 8.x, and Cloth Config 11.x with Mod Menu 7.x for the config screen.
 
-The mod is client-only and works on vanilla servers.
+**1.20.1 Forge:** Forge 47 or newer.
+Optional: Jade 11.x or WTHIT 8.x, and Cloth Config 11.x for the config screen.
+
+The mod is client-only: servers don't need it, and it works on vanilla servers.
 
 ## Building
 
@@ -69,9 +75,11 @@ You need JDK 17 or newer. Gradle is downloaded by the wrapper.
 ./gradlew build              # builds the mod and runs unit tests
 ./gradlew :fabric:runClient  # launches a dev client with the mod (and Jade)
 ./gradlew :fabric:runClient -Pdev_overlay=wthit  # same, with WTHIT instead of Jade
+./gradlew :forge:runClient   # Forge dev client (with WTHIT; Jade's Forge build crashes in dev)
 ```
 
-The mod jar is written to `fabric/build/libs/multilang-fabric-<version>.jar`.
+The mod jars are written to `fabric/build/libs/multilang-fabric-<version>.jar` and
+`forge/build/libs/multilang-forge-<version>.jar`.
 
 ## Project layout
 
@@ -89,10 +97,11 @@ common/   Loader-independent code (vanilla classes only)
   config/MultiLangConfig   Settings, saved to config/multilang.json
   config/screen/           Cloth Config screen (loaded only when Cloth Config is installed)
 fabric/   Fabric entrypoint (wires Fabric API events to common) and Mod Menu button
+forge/    Forge entrypoint (wires Forge events to common) and mod-list Config button
 ```
 
-New loaders get their own module (`forge/`, `neoforge/`) that only connects that loader's events
-to `common`.
+Each loader module only connects that loader's events to `common`. A `neoforge/` module will
+follow the same pattern.
 
 ## License
 
