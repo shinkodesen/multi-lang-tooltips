@@ -78,6 +78,7 @@ Without those mods, edit `config/multilang.json` instead. The mod works the same
 - [x] 1.21.1 NeoForge port (on the `1.21.1` branch)
 - [x] Key to hide the game language in tooltips
 - [x] Search by second-language names (creative search, recipe book, JEI, EMI, REI)
+- [x] The mod's own text (settings, key names, hints) translated into 25 languages
 
 ## Requirements
 
