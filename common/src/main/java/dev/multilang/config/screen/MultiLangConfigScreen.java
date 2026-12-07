@@ -3,6 +3,7 @@ package dev.multilang.config.screen;
 import dev.multilang.config.ModifierKey;
 import dev.multilang.config.MultiLangConfig;
 import dev.multilang.lang.SecondaryLanguage;
+import dev.multilang.search.SearchTerms;
 import me.shedaniel.clothconfig2.api.ConfigBuilder;
 import me.shedaniel.clothconfig2.api.ConfigCategory;
 import me.shedaniel.clothconfig2.api.ConfigEntryBuilder;
@@ -87,6 +88,7 @@ public final class MultiLangConfigScreen {
             if (!MultiLangConfig.targetLanguage().equals(languageBefore)) {
                 SecondaryLanguage.reload(Minecraft.getInstance().getResourceManager());
             }
+            SearchTerms.invalidate();
         });
         return builder.build();
     }

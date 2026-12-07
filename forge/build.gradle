@@ -7,6 +7,13 @@ architectury {
     forge()
 }
 
+loom {
+    forge {
+        // The mixin config lives in common; list it in the jar manifest so Forge applies it.
+        mixinConfig 'multilang.mixins.json'
+    }
+}
+
 configurations {
     common {
         canBeResolved = true
@@ -35,6 +42,19 @@ dependencies {
     // StringRenderOutputMixin targets a field these mappings name differently). It works in real installs.
     modLocalRuntime "mcp.mobius.waila:wthit:forge-${rootProject.wthit_version}"
     modLocalRuntime "lol.bai:badpackets:forge-${rootProject.badpackets_version}"
+
+    // Recipe viewers: JEI and EMI find the plugins in common by annotation; REI needs the small
+    // annotated subclass in this module. runClient loads the one dev_recipe_viewer names.
+    modCompileOnly("me.shedaniel:RoughlyEnoughItems-forge:${rootProject.rei_version}") { transitive = false }
+    def viewer = rootProject.dev_recipe_viewer
+    if (viewer == 'jei') {
+        modLocalRuntime "mezz.jei:jei-${rootProject.minecraft_version}-forge:${rootProject.jei_version}"
+    } else if (viewer == 'emi') {
+        modLocalRuntime "dev.emi:emi-forge:${rootProject.emi_version}"
+    } else if (viewer == 'rei') {
+        modLocalRuntime "me.shedaniel:RoughlyEnoughItems-forge:${rootProject.rei_version}"
+        modLocalRuntime "dev.architectury:architectury-forge:${rootProject.architectury_version}"
+    }
 
     // Optional: the config screen needs Cloth Config; Forge's mod list shows the Config button.
     modCompileOnly "me.shedaniel.cloth:cloth-config-forge:${rootProject.cloth_config_version}"

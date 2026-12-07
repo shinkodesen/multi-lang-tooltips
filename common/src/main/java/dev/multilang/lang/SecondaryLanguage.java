@@ -2,6 +2,7 @@ package dev.multilang.lang;
 
 import dev.multilang.MultiLang;
 import dev.multilang.config.MultiLangConfig;
+import dev.multilang.search.SearchTerms;
 import net.minecraft.client.resources.language.ClientLanguage;
 import net.minecraft.server.packs.resources.ResourceManager;
 import org.jetbrains.annotations.Nullable;
@@ -19,6 +20,11 @@ public final class SecondaryLanguage {
     private SecondaryLanguage() {}
 
     public static void reload(ResourceManager resourceManager) {
+        load(resourceManager);
+        SearchTerms.invalidate(); // search boxes re-read names in the new language
+    }
+
+    private static void load(ResourceManager resourceManager) {
         if (!MultiLangConfig.hasTargetLanguage()) {
             language = null;
             return;

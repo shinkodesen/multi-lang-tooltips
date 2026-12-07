@@ -26,6 +26,8 @@ subprojects {
         maven { url = 'https://maven.shedaniel.me/' }                 // Cloth Config
         maven { url = 'https://maven.terraformersmc.com/releases/' }  // Mod Menu
         maven { url = 'https://maven2.bai.lol/' }                     // WTHIT, Bad Packets
+        maven { url = 'https://maven.blamejared.com/' }               // JEI
+        maven { url = 'https://maven.architectury.dev/' }             // Architectury (REI dependency)
         exclusiveContent {
             forRepository { maven { url = 'https://api.modrinth.com/maven' } }
             filter { includeGroup 'maven.modrinth' }
