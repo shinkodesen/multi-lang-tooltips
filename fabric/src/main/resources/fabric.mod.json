@@ -6,6 +6,7 @@
   "description": "Shows an item's name in a second language beneath its tooltip name.",
   "authors": [],
   "license": "MIT",
+  "icon": "assets/multilang/icon.png",
   "environment": "client",
   "entrypoints": {
     "client": [
