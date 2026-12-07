@@ -12,6 +12,13 @@ dependencies {
     // WTHIT publishes a Mojang-mapped API for multi-loader common code.
     compileOnly "mcp.mobius.waila:wthit-api:mojmap-${rootProject.wthit_version}"
 
+    // Recipe viewers: each search integration compiles against that viewer's API only.
+    compileOnly "mezz.jei:jei-${rootProject.minecraft_version}-common-api:${rootProject.jei_version}"
+    compileOnly "dev.emi:emi-xplat-mojmap:${rootProject.emi_version}:api"
+    modCompileOnly("me.shedaniel:RoughlyEnoughItems-api:${rootProject.rei_version}") {
+        exclude group: 'net.fabricmc.fabric-api'
+    }
+
     // The config screen is built with Cloth Config's loader-independent API; it's optional at runtime.
     modCompileOnly("me.shedaniel.cloth:cloth-config:${rootProject.cloth_config_version}") {
         exclude group: 'net.fabricmc.fabric-api'
