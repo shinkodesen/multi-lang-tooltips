@@ -7,6 +7,18 @@ architectury {
     fabric()
 }
 
+// The dev client loads common's files as a second, unnamed mod unless they're grouped with this
+// module's, and then anything looked up in the mod's own files (like its icon) isn't found.
+evaluationDependsOn(':common')
+loom {
+    mods {
+        multilang {
+            sourceSet sourceSets.main
+            sourceSet project(':common').sourceSets.main
+        }
+    }
+}
+
 configurations {
     common {
         canBeResolved = true
