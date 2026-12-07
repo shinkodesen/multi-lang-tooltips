@@ -48,7 +48,8 @@ dependencies {
     // Recipe viewers: the search plugins live in common; runClient loads the one dev_recipe_viewer names.
     def viewer = rootProject.dev_recipe_viewer
     if (viewer == 'jei') {
-        modLocalRuntime "mezz.jei:jei-${rootProject.minecraft_version}-fabric:${rootProject.jei_version}"
+        // Not transitive: JEI's split jars (common, gui, lib) are already inside the loader jar.
+        modLocalRuntime("mezz.jei:jei-${rootProject.minecraft_version}-fabric:${rootProject.jei_version}") { transitive = false }
     } else if (viewer == 'emi') {
         modLocalRuntime "dev.emi:emi-fabric:${rootProject.emi_version}"
     } else if (viewer == 'rei') {
@@ -69,7 +70,7 @@ dependencies {
 
 processResources {
     def props = [version: project.version, minecraft_version: rootProject.minecraft_version,
-                 fabric_loader_version: rootProject.fabric_loader_version]
+                 fabric_loader_min: rootProject.fabric_loader_min]
     inputs.properties props
     filesMatching('fabric.mod.json') {
         expand props

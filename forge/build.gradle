@@ -48,7 +48,10 @@ dependencies {
     modCompileOnly("me.shedaniel:RoughlyEnoughItems-forge:${rootProject.rei_version}") { transitive = false }
     def viewer = rootProject.dev_recipe_viewer
     if (viewer == 'jei') {
-        modLocalRuntime "mezz.jei:jei-${rootProject.minecraft_version}-forge:${rootProject.jei_version}"
+        // Not transitive: JEI's split jars (common, gui, lib) are already inside the loader jar.
+        modLocalRuntime("mezz.jei:jei-${rootProject.minecraft_version}-forge:${rootProject.jei_version}") { transitive = false }
+        // Bundled inside JEI's jar, which the dev client doesn't unpack, so it's listed on its own.
+        modLocalRuntime "net.mezzdev.config:mezz_config-${rootProject.minecraft_version}-forge:${rootProject.mezz_config_version}"
     } else if (viewer == 'emi') {
         modLocalRuntime "dev.emi:emi-forge:${rootProject.emi_version}"
     } else if (viewer == 'rei') {
