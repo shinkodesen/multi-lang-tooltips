@@ -134,7 +134,11 @@ final class LanguagePickerScreen extends Screen {
             List<Entry> shown = all.stream()
                     .filter(entry -> query.isEmpty() || entry.searchText.contains(query))
                     .toList();
-            replaceEntries(shown);
+            Entry selected = getSelected();
+            replaceEntries(shown); // also clears the selection
+            if (selected != null && shown.contains(selected)) {
+                setSelected(selected);
+            }
             clampScrollAmount();
         }
 
