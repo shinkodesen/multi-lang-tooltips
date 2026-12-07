@@ -4,6 +4,7 @@ import dev.multilang.config.ModifierKey;
 import dev.multilang.config.MultiLangConfig;
 import dev.multilang.lang.SecondaryLanguage;
 import dev.multilang.search.SearchTerms;
+import dev.multilang.toggle.MainLanguageToggle;
 import me.shedaniel.clothconfig2.api.AbstractConfigListEntry;
 import me.shedaniel.clothconfig2.api.ConfigBuilder;
 import me.shedaniel.clothconfig2.api.ConfigCategory;
@@ -51,6 +52,14 @@ public final class MultiLangConfigScreen {
                         edited.hideMainLanguage)
                 .setDefaultValue(defaults.hideMainLanguage)
                 .setSaveConsumer(value -> edited.hideMainLanguage = value)
+                .build());
+
+        // The same key as in Controls (named as it is there); changing it here changes it there too.
+        settings.add(entries.startKeyCodeField(Component.translatable(MainLanguageToggle.KEY.getName()),
+                        MainLanguageToggle.boundKey())
+                .setDefaultValue(MainLanguageToggle.KEY.getDefaultKey())
+                .setAllowModifiers(false)
+                .setKeySaveConsumer(MainLanguageToggle::setKey)
                 .build());
 
         settings.add(languagePicker(edited.targetLanguage, defaults.targetLanguage,
