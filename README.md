@@ -25,6 +25,15 @@ Espada de diamante      <- added by this mod
 - With [Jade](https://modrinth.com/mod/jade) or [WTHIT](https://modrinth.com/mod/wthit) installed,
   the same line appears under the name in their "what am I looking at" popup for blocks, mobs and
   dropped items. Mobs named with a name tag and renamed containers are left alone. Both are optional.
+- **Search in either language.** The creative inventory search and the recipe book (crafting table,
+  furnace, inventory) find items by their second-language name too, and by enchantment names, so
+  `filo` finds Sharpness books.
+- The same works in recipe viewers:
+  - [JEI](https://modrinth.com/mod/jei) and [EMI](https://modrinth.com/mod/emi): every
+    second-language name is added as a search alias. Changes to the language apply from the next
+    world join.
+  - [REI](https://modrinth.com/mod/rei): choose the **Second language** input method from the menu
+    next to REI's search field (REI may also offer it in a hint).
 
 ## Status
 
@@ -68,14 +77,17 @@ Without those mods, edit `config/multilang.json` instead. The mod works the same
 - [x] 1.21.1 Fabric port (on the `1.21.1` branch)
 - [x] 1.21.1 NeoForge port (on the `1.21.1` branch)
 - [x] Key to hide the game language in tooltips
+- [x] Search by second-language names (creative search, recipe book, JEI, EMI, REI)
 
 ## Requirements
 
 **1.20.1 Fabric:** Fabric Loader 0.18.6 or newer, and Fabric API.
 Optional: Jade 11.x or WTHIT 8.x, and Cloth Config 11.x with Mod Menu 7.x for the config screen.
+Search integrations: JEI 15.x, EMI 1.1.x, REI 12.x.
 
 **1.20.1 Forge:** Forge 47 or newer.
 Optional: Jade 11.x or WTHIT 8.x, and Cloth Config 11.x for the config screen.
+Search integrations: JEI 15.x, EMI 1.1.x, REI 12.x.
 
 The mod is client-only: servers don't need it, and it works on vanilla servers.
 
@@ -88,6 +100,7 @@ You need JDK 17 or newer. Gradle is downloaded by the wrapper.
 ./gradlew :fabric:runClient  # launches a dev client with the mod (and Jade)
 ./gradlew :fabric:runClient -Pdev_overlay=wthit  # same, with WTHIT instead of Jade
 ./gradlew :forge:runClient   # Forge dev client (with WTHIT; Jade's Forge build crashes in dev)
+./gradlew :fabric:runClient -Pdev_recipe_viewer=emi  # recipe viewer: jei (default), emi, rei or none
 ```
 
 The mod jars are written to `fabric/build/libs/multilang-fabric-<version>.jar` and
@@ -105,6 +118,9 @@ common/   Loader-independent code (vanilla classes only)
   lang/NameTranslator      Shared rules: when to show the line for an item, entity or name
   tooltip/TooltipHandler   Adds the name line and enchantment suffixes to inventory tooltips
   toggle/MainLanguageToggle  The key that hides or shows the game language in tooltips
+  search/                  Second-language search terms and the wrapped vanilla search tree
+  mixin/SearchRegistryMixin  Wraps the creative-search and recipe-book trees as they're registered
+  compat/jei, emi, rei     Search plugins (loaded by each viewer only when it is installed)
   compat/jade/             Jade plugin (loaded by Jade only when it is installed)
   compat/wthit/            WTHIT plugin (listed in waila_plugins.json, loaded only by WTHIT)
   config/MultiLangConfig   Settings, saved to config/multilang.json

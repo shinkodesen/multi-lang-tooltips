@@ -14,13 +14,28 @@
     "jade": [
       "dev.multilang.compat.jade.MultiLangJadePlugin"
     ],
+    "jei_mod_plugin": [
+      "dev.multilang.compat.jei.MultiLangJeiPlugin"
+    ],
+    "emi": [
+      "dev.multilang.compat.emi.MultiLangEmiPlugin"
+    ],
+    "rei_client": [
+      "dev.multilang.compat.rei.MultiLangReiPlugin"
+    ],
     "modmenu": [
       "dev.multilang.fabric.MultiLangModMenu"
     ]
   },
+  "mixins": [
+    "multilang.mixins.json"
+  ],
   "suggests": {
     "jade": "*",
     "wthit": "*",
+    "jei": "*",
+    "emi": "*",
+    "roughlyenoughitems": "*",
     "cloth-config": "*",
     "modmenu": "*"
   },
