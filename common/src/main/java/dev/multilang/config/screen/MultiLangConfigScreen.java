@@ -4,6 +4,7 @@ import dev.multilang.config.ModifierKey;
 import dev.multilang.config.MultiLangConfig;
 import dev.multilang.lang.SecondaryLanguage;
 import dev.multilang.search.SearchTerms;
+import me.shedaniel.clothconfig2.api.AbstractConfigListEntry;
 import me.shedaniel.clothconfig2.api.ConfigBuilder;
 import me.shedaniel.clothconfig2.api.ConfigCategory;
 import me.shedaniel.clothconfig2.api.ConfigEntryBuilder;
@@ -20,6 +21,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Consumer;
 
 /**
  * The settings screen, built with Cloth Config. Only loaded when Cloth Config is installed
@@ -40,48 +42,46 @@ public final class MultiLangConfigScreen {
                 .setTitle(Component.translatable(KEY + "title"));
         ConfigEntryBuilder entries = builder.entryBuilder();
         ConfigCategory general = builder.getOrCreateCategory(Component.translatable(KEY + "category.general"));
+        List<AbstractConfigListEntry<?>> settings = new ArrayList<>();
 
-        general.addEntry(entries.startBooleanToggle(Component.translatable(KEY + "enabled"), edited.enabled)
+        settings.add(entries.startBooleanToggle(Component.translatable(KEY + "enabled"), edited.enabled)
                 .setDefaultValue(defaults.enabled)
-                .setTooltip(Component.translatable(KEY + "enabled.tooltip"))
                 .setSaveConsumer(value -> edited.enabled = value)
                 .build());
 
-        general.addEntry(entries.startBooleanToggle(Component.translatable(KEY + "hide_main_language"),
+        settings.add(entries.startBooleanToggle(Component.translatable(KEY + "hide_main_language"),
                         edited.hideMainLanguage)
                 .setDefaultValue(defaults.hideMainLanguage)
-                .setTooltip(Component.translatable(KEY + "hide_main_language.tooltip"))
                 .setSaveConsumer(value -> edited.hideMainLanguage = value)
                 .build());
 
-        general.addEntry(languageDropdown(entries, edited.targetLanguage)
-                .setDefaultValue(defaults.targetLanguage)
-                .setTooltip(Component.translatable(KEY + "target_language.tooltip"))
-                .setSaveConsumer(value -> edited.targetLanguage = value)
-                .build());
+        settings.add(languageDropdown(edited.targetLanguage, defaults.targetLanguage,
+                value -> edited.targetLanguage = value));
 
-        general.addEntry(entries.startEnumSelector(Component.translatable(KEY + "enchantment_key"),
+        settings.add(entries.startEnumSelector(Component.translatable(KEY + "enchantment_key"),
                         ModifierKey.class, edited.enchantmentKey)
                 .setDefaultValue(defaults.enchantmentKey)
                 .setEnumNameProvider(key -> Component.translatable(
                         KEY + "modifier_key." + key.name().toLowerCase(Locale.ROOT)))
-                .setTooltip(Component.translatable(KEY + "enchantment_key.tooltip"))
                 .setSaveConsumer(value -> edited.enchantmentKey = value)
                 .build());
 
-        general.addEntry(entries.startBooleanToggle(Component.translatable(KEY + "enchantment_hint"),
+        settings.add(entries.startBooleanToggle(Component.translatable(KEY + "enchantment_hint"),
                         edited.enchantmentHint)
                 .setDefaultValue(defaults.enchantmentHint)
                 .setTooltip(Component.translatable(KEY + "enchantment_hint.tooltip"))
                 .setSaveConsumer(value -> edited.enchantmentHint = value)
                 .build());
 
-        general.addEntry(entries.startBooleanToggle(Component.translatable(KEY + "popup_integration"),
+        settings.add(entries.startBooleanToggle(Component.translatable(KEY + "popup_integration"),
                         edited.popupIntegration)
                 .setDefaultValue(defaults.popupIntegration)
                 .setTooltip(Component.translatable(KEY + "popup_integration.tooltip"))
                 .setSaveConsumer(value -> edited.popupIntegration = value)
                 .build());
+
+        settings.forEach(general::addEntry);
+        general.addEntry(new ResetAllEntry(Component.translatable(KEY + "reset_all"), settings));
 
         builder.setSavingRunnable(() -> {
             MultiLangConfig.set(edited);
@@ -97,7 +97,8 @@ public final class MultiLangConfigScreen {
      * "None" followed by a searchable list of every language the game offers, shown as
      * "Español (España)  es_es".
      */
-    private static DropdownMenuBuilder<String> languageDropdown(ConfigEntryBuilder entries, String current) {
+    private static LanguageDropdownEntry languageDropdown(String current, String defaultValue,
+                                                          Consumer<String> saveConsumer) {
         Map<String, LanguageInfo> languages = Minecraft.getInstance().getLanguageManager().getLanguages();
         List<String> codes = new ArrayList<>();
         codes.add(MultiLangConfig.NO_LANGUAGE);
@@ -105,16 +106,20 @@ public final class MultiLangConfigScreen {
                 .sorted(Comparator.comparing(code -> label(languages, code).getString(), String.CASE_INSENSITIVE_ORDER))
                 .forEach(codes::add);
 
-        return entries.startDropdownMenu(Component.translatable(KEY + "target_language"),
-                        DropdownMenuBuilder.TopCellElementBuilder.of(current,
-                                typed -> parseLanguage(languages, typed),
-                                code -> label(languages, code)),
-                        DropdownMenuBuilder.CellCreatorBuilder.of(code -> label(languages, code)))
-                .setSelections(codes)
-                .setSuggestionMode(false)
-                .setErrorSupplier(code -> MultiLangConfig.NO_LANGUAGE.equals(code) || languages.containsKey(code)
-                        ? Optional.empty()
-                        : Optional.of(Component.translatable(KEY + "target_language.unknown")));
+        LanguageDropdownEntry entry = new LanguageDropdownEntry(Component.translatable(KEY + "target_language"),
+                () -> defaultValue, saveConsumer, codes,
+                DropdownMenuBuilder.TopCellElementBuilder.of(current,
+                        typed -> parseLanguage(languages, typed),
+                        code -> label(languages, code)),
+                DropdownMenuBuilder.CellCreatorBuilder.of(code -> label(languages, code)));
+        entry.setSuggestionMode(false);
+        entry.setErrorSupplier(() -> {
+            String code = entry.getValue();
+            return MultiLangConfig.NO_LANGUAGE.equals(code) || languages.containsKey(code)
+                    ? Optional.empty()
+                    : Optional.of(Component.translatable(KEY + "target_language.unknown"));
+        });
+        return entry;
     }
 
     private static Component label(Map<String, LanguageInfo> languages, String code) {
