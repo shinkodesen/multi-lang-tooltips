@@ -15,7 +15,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
 /**
- * The "hide/show game language" key (unbound by default; set it in Controls). Each loader registers
+ * The "hide/show game language" key (unbound by default; set it in Controls or the mod's settings). Each loader registers
  * {@link #KEY} and calls {@link #onClientTick()} every tick and {@link #onScreenKeyPressed} for key
  * presses inside screens, so the key also works while an inventory is open.
  */
@@ -31,6 +31,19 @@ public final class MainLanguageToggle {
             InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), CATEGORY);
 
     private MainLanguageToggle() {}
+
+    /** The key {@link #KEY} is bound to ({@link InputConstants#UNKNOWN} when unbound). */
+    public static InputConstants.Key boundKey() {
+        return InputConstants.getKey(KEY.saveString());
+    }
+
+    /** Rebinds {@link #KEY} as the Controls screen does, and saves it to options.txt. */
+    public static void setKey(InputConstants.Key key) {
+        Minecraft minecraft = Minecraft.getInstance();
+        KEY.setKey(key);
+        KeyMapping.resetMapping();
+        minecraft.options.save();
+    }
 
     /** Handles presses outside screens (in screens, vanilla doesn't count them as clicks). */
     public static void onClientTick() {
