@@ -36,14 +36,16 @@ Espada de diamante      <- added by this mod
 
 ## Status
 
-| Minecraft | Loader   | Branch   | Status      |
-|-----------|----------|----------|-------------|
-| 1.20.1    | Fabric   | `main`   | Ready (not yet released) |
-| 1.20.1    | Forge    | `main`   | Ready (not yet released) |
-| 1.21.1    | Fabric   | `1.21.1` | Ready (not yet released) |
-| 1.21.1    | NeoForge | `1.21.1` | Ready (not yet released) |
-| 26.3      | Fabric   | `26.3`   | In progress |
-| 26.3      | NeoForge | `26.3`   | In progress |
+| Minecraft | Loader | Branch | Status |
+|---|---|---|---|
+| 1.20.1 | Fabric | [`main`](https://github.com/shinkodesen/multi-lang-tooltips/tree/main) | [Released](https://github.com/shinkodesen/multi-lang-tooltips/releases/latest) |
+| 1.20.1 | Forge | [`main`](https://github.com/shinkodesen/multi-lang-tooltips/tree/main) | [Released](https://github.com/shinkodesen/multi-lang-tooltips/releases/latest) |
+| 1.21.1 | Fabric | [`1.21.1`](https://github.com/shinkodesen/multi-lang-tooltips/tree/1.21.1) | [Released](https://github.com/shinkodesen/multi-lang-tooltips/releases/latest) |
+| 1.21.1 | NeoForge | [`1.21.1`](https://github.com/shinkodesen/multi-lang-tooltips/tree/1.21.1) | [Released](https://github.com/shinkodesen/multi-lang-tooltips/releases/latest) |
+| 26.3 | Fabric | `26.3` | [Released](https://github.com/shinkodesen/multi-lang-tooltips/releases/latest) |
+| 26.3 | NeoForge | `26.3` | [Released](https://github.com/shinkodesen/multi-lang-tooltips/releases/latest) |
+
+Every release has the jars for all of these versions; pick the one for your Minecraft version and loader.
 
 Each Minecraft version lives on its own branch. **This is the `26.3` branch.** EMI has no 26.x
 release yet, so its search support is only on the older branches.
