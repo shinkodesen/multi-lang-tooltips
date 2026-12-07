@@ -7,7 +7,16 @@ architectury {
     forge()
 }
 
+// The dev client loads common's files as a second, unnamed mod unless they're grouped with this
+// module's, and then anything looked up in the mod's own files (like its icon) isn't found.
+evaluationDependsOn(':common')
 loom {
+    mods {
+        multilang {
+            sourceSet sourceSets.main
+            sourceSet project(':common').sourceSets.main
+        }
+    }
     forge {
         // The mixin config lives in common; list it in the jar manifest so Forge applies it.
         mixinConfig 'multilang.mixins.json'
