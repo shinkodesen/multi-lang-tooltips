@@ -7,7 +7,7 @@
   "multilang.toggle.main_language_shown": "Подсказки: оба языка",
   "multilang.rei.input_method": "Второй язык",
   "multilang.rei.input_method.description": "Также находит предметы по названию на втором языке, выбранном в Multi-Lang Tooltips.",
-  "key.categories.multilang": "Multi-Lang Tooltips",
+  "key.category.multilang.main": "Multi-Lang Tooltips",
   "key.multilang.toggle_main_language": "Скрыть/показать язык игры",
   "multilang.config.title": "Multi-Lang Tooltips",
   "multilang.config.category.general": "Общие",

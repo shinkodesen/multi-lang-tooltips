@@ -6,7 +6,7 @@ import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.registration.IIngredientAliasRegistration;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 
 /**
@@ -17,10 +17,10 @@ import net.minecraft.world.item.Item;
  */
 @JeiPlugin
 public final class MultiLangJeiPlugin implements IModPlugin {
-    private static final ResourceLocation UID = ResourceLocation.fromNamespaceAndPath(MultiLang.MOD_ID, "second_language_names");
+    private static final Identifier UID = Identifier.fromNamespaceAndPath(MultiLang.MOD_ID, "second_language_names");
 
     @Override
-    public ResourceLocation getPluginUid() {
+    public Identifier getPluginUid() {
         return UID;
     }
 

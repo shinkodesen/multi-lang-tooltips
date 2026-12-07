@@ -4,25 +4,20 @@ architectury {
 
 dependencies {
     // Only for Fabric's Mixin/annotation classes; no Fabric API in common.
-    modImplementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
+    compileOnly "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
 
     // Jade's API package (snownee.jade.api) is the same on every loader, so the plugin lives here.
-    modCompileOnly "maven.modrinth:jade:${rootProject.jade_fabric_version}"
+    compileOnly "maven.modrinth:jade:${rootProject.jade_fabric_version}"
 
-    // WTHIT publishes a Mojang-mapped API for multi-loader common code.
-    compileOnly "mcp.mobius.waila:wthit-api:mojmap-${rootProject.wthit_version}"
+    // WTHIT publishes a Mojang-named API for multi-loader common code.
+    compileOnly "mcp.mobius.waila:wthit-api:mojmap-${rootProject.wthit_api_version}"
 
     // Recipe viewers: each search integration compiles against that viewer's API only.
     compileOnly "mezz.jei:jei-${rootProject.minecraft_version}-common-api:${rootProject.jei_version}"
-    compileOnly "dev.emi:emi-xplat-mojmap:${rootProject.emi_version}:api"
-    modCompileOnly("me.shedaniel:RoughlyEnoughItems-api:${rootProject.rei_version}") {
-        exclude group: 'net.fabricmc.fabric-api'
-    }
+    compileOnly("me.shedaniel:RoughlyEnoughItems-api:${rootProject.rei_version}") { transitive = false }
 
     // The config screen is built with Cloth Config's loader-independent API; it's optional at runtime.
-    modCompileOnly("me.shedaniel.cloth:cloth-config:${rootProject.cloth_config_version}") {
-        exclude group: 'net.fabricmc.fabric-api'
-    }
+    compileOnly("me.shedaniel.cloth:cloth-config:${rootProject.cloth_config_version}") { transitive = false }
 
     testImplementation platform("org.junit:junit-bom:${rootProject.junit_version}")
     testImplementation 'org.junit.jupiter:junit-jupiter'

@@ -7,7 +7,7 @@
   "multilang.toggle.main_language_shown": "Verktøytips: begge språk",
   "multilang.rei.input_method": "Andrespråk",
   "multilang.rei.input_method.description": "Finner også gjenstander etter navnet på andrespråket som er valgt i Multi-Lang Tooltips.",
-  "key.categories.multilang": "Multi-Lang Tooltips",
+  "key.category.multilang.main": "Multi-Lang Tooltips",
   "key.multilang.toggle_main_language": "Skjul/vis spillspråket",
   "multilang.config.title": "Multi-Lang Tooltips",
   "multilang.config.category.general": "Generelt",

@@ -7,7 +7,7 @@
   "multilang.toggle.main_language_shown": "Tooltips: beide Sprachen",
   "multilang.rei.input_method": "Zweitsprache",
   "multilang.rei.input_method.description": "Findet Gegenstände auch über ihren Namen in der in Multi-Lang Tooltips gewählten Zweitsprache.",
-  "key.categories.multilang": "Multi-Lang Tooltips",
+  "key.category.multilang.main": "Multi-Lang Tooltips",
   "key.multilang.toggle_main_language": "Spielsprache aus-/einblenden",
   "multilang.config.title": "Multi-Lang Tooltips",
   "multilang.config.category.general": "Allgemein",

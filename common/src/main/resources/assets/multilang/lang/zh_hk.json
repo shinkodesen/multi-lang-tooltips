@@ -7,7 +7,7 @@
   "multilang.toggle.main_language_shown": "提示框：兩種語言",
   "multilang.rei.input_method": "第二語言",
   "multilang.rei.input_method.description": "也可以透過在 Multi-Lang Tooltips 中選擇的第二語言名稱尋找物品。",
-  "key.categories.multilang": "Multi-Lang Tooltips",
+  "key.category.multilang.main": "Multi-Lang Tooltips",
   "key.multilang.toggle_main_language": "隱藏/顯示遊戲語言",
   "multilang.config.title": "Multi-Lang Tooltips",
   "multilang.config.category.general": "一般",

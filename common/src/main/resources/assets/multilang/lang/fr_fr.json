@@ -7,7 +7,7 @@
   "multilang.toggle.main_language_shown": "Infobulles : les deux langues",
   "multilang.rei.input_method": "Deuxième langue",
   "multilang.rei.input_method.description": "Trouve aussi les objets par leur nom dans la deuxième langue choisie dans Multi-Lang Tooltips.",
-  "key.categories.multilang": "Multi-Lang Tooltips",
+  "key.category.multilang.main": "Multi-Lang Tooltips",
   "key.multilang.toggle_main_language": "Masquer/afficher la langue du jeu",
   "multilang.config.title": "Multi-Lang Tooltips",
   "multilang.config.category.general": "Général",

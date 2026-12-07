@@ -23,13 +23,13 @@ config = "multilang.neoforge.mixins.json"
 [[dependencies.multilang]]
 modId = "neoforge"
 type = "required"
-versionRange = "[21.1,)"
+versionRange = "[26.3,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.multilang]]
 modId = "minecraft"
 type = "required"
-versionRange = "[${minecraft_version},1.21.2)"
+versionRange = "[${minecraft_version},26.4)"
 ordering = "NONE"
 side = "BOTH"

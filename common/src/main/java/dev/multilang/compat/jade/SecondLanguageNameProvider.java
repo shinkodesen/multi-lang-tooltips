@@ -3,10 +3,10 @@ package dev.multilang.compat.jade;
 import dev.multilang.MultiLang;
 import dev.multilang.config.MultiLangConfig;
 import dev.multilang.lang.NameTranslator;
-import net.minecraft.client.resources.language.I18n;
+import net.minecraft.locale.Language;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 import snownee.jade.api.BlockAccessor;
@@ -14,7 +14,7 @@ import snownee.jade.api.EntityAccessor;
 import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.IEntityComponentProvider;
 import snownee.jade.api.ITooltip;
-import snownee.jade.api.IWailaClientRegistration;
+import snownee.jade.api.IWailaCommonRegistration;
 import snownee.jade.api.JadeIds;
 import snownee.jade.api.config.IPluginConfig;
 import snownee.jade.api.theme.IThemeHelper;
@@ -25,12 +25,13 @@ import snownee.jade.api.theme.IThemeHelper;
  * blocks and one for entities, sharing an id (as Jade's own do).
  */
 final class SecondLanguageNameProvider {
-    static final ResourceLocation UID = ResourceLocation.fromNamespaceAndPath(MultiLang.MOD_ID, "second_language_name");
+    static final Identifier UID = Identifier.fromNamespaceAndPath(MultiLang.MOD_ID, "second_language_name");
 
     /** Jade's own object-name provider uses -10100; run right after it so our line sits beneath. */
     private static final int PRIORITY = -10099;
 
-    static @Nullable IWailaClientRegistration registration;
+    /** Holds Jade's "pick block" rules; set when Jade registers the plugin. */
+    static @Nullable IWailaCommonRegistration registration;
 
     private SecondLanguageNameProvider() {}
 
@@ -45,7 +46,7 @@ final class SecondLanguageNameProvider {
         }
 
         @Override
-        public ResourceLocation getUid() {
+        public Identifier getUid() {
             return UID;
         }
 
@@ -66,7 +67,7 @@ final class SecondLanguageNameProvider {
         }
 
         @Override
-        public ResourceLocation getUid() {
+        public Identifier getUid() {
             return UID;
         }
 
@@ -83,14 +84,15 @@ final class SecondLanguageNameProvider {
         if (serverData != null && serverData.contains(JadeIds.CORE_OBJECT_NAME.toString())) {
             return null;
         }
-        if (accessor.isFakeBlock()) {
-            return NameTranslator.translate(accessor.getFakeBlock());
+        // Content the server shows in place of the real block (Jade's replacement for fake blocks).
+        if (accessor.isServersideContent()) {
+            return NameTranslator.translate(accessor.getServersideRep());
         }
         ItemStack picked = accessor.getPickedResult();
-        if (registration != null && registration.shouldPick(accessor.getBlockState()) && !picked.isEmpty()) {
+        if (registration != null && registration.blockOperations().shouldPick(accessor.getBlockState()) && !picked.isEmpty()) {
             return NameTranslator.translate(picked);
         }
-        if (I18n.exists(accessor.getBlock().getDescriptionId())) {
+        if (Language.getInstance().has(accessor.getBlock().getDescriptionId())) {
             return NameTranslator.translate(accessor.getBlock().getName());
         }
         return picked.isEmpty() ? null : NameTranslator.translate(picked);

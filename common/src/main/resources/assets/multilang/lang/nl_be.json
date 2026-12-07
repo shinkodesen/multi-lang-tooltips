@@ -7,7 +7,7 @@
   "multilang.toggle.main_language_shown": "Tooltips: beide talen",
   "multilang.rei.input_method": "Tweede taal",
   "multilang.rei.input_method.description": "Vindt voorwerpen ook op hun naam in de tweede taal die in Multi-Lang Tooltips is gekozen.",
-  "key.categories.multilang": "Multi-Lang Tooltips",
+  "key.category.multilang.main": "Multi-Lang Tooltips",
   "key.multilang.toggle_main_language": "Speltaal verbergen/tonen",
   "multilang.config.title": "Multi-Lang Tooltips",
   "multilang.config.category.general": "Algemeen",

@@ -1,6 +1,7 @@
 package dev.multilang.config.screen;
 
 import me.shedaniel.clothconfig2.gui.entries.DropdownBoxEntry;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
 import java.util.function.Consumer;
@@ -20,8 +21,8 @@ final class LanguageDropdownEntry extends DropdownBoxEntry<String> {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        boolean handled = super.mouseClicked(mouseX, mouseY, button);
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        boolean handled = super.mouseClicked(event, doubleClick);
         // A picked cell clears the selection element's focus; clear ours too so the list collapses.
         if (handled && getFocused() == selectionElement && selectionElement.getFocused() == null) {
             setFocused(null);

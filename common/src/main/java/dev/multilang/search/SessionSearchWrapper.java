@@ -3,7 +3,10 @@ package dev.multilang.search;
 import net.minecraft.client.gui.screens.recipebook.RecipeCollection;
 import net.minecraft.client.searchtree.SearchTree;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.util.context.ContextMap;
+import net.minecraft.world.item.crafting.display.RecipeDisplayEntry;
+import net.minecraft.world.item.crafting.display.SlotDisplayContext;
+import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -24,6 +27,8 @@ public final class SessionSearchWrapper {
 
     private final Map<Object, List<ItemStack>> creativeContents = new ConcurrentHashMap<>();
     private volatile List<RecipeCollection> recipeContents = List.of();
+    /** What recipe displays need to resolve their result items (the world the recipes are from). */
+    private volatile @Nullable ContextMap recipeContext;
     private final Map<Object, Wrapped<?>> wrapped = new ConcurrentHashMap<>();
 
     /** Implemented by the mixin on SessionSearchTrees, so loader-specific mixins can reach the wrapper. */
@@ -38,7 +43,8 @@ public final class SessionSearchWrapper {
         creativeContents.put(key == null ? CREATIVE : key, items);
     }
 
-    public void recipeContents(List<RecipeCollection> collections) {
+    public void recipeContents(List<RecipeCollection> collections, Level level) {
+        recipeContext = SlotDisplayContext.fromLevel(level);
         recipeContents = collections;
     }
 
@@ -49,7 +55,7 @@ public final class SessionSearchWrapper {
     }
 
     public SearchTree<RecipeCollection> recipes(SearchTree<RecipeCollection> base) {
-        return wrap(RECIPES, base, recipeContents, SessionSearchWrapper::recipeTerms);
+        return wrap(RECIPES, base, recipeContents, this::recipeTerms);
     }
 
     @SuppressWarnings("unchecked")
@@ -67,10 +73,16 @@ public final class SessionSearchWrapper {
     }
 
     /** A recipe-book entry is found by the items its recipes make. */
-    private static List<String> recipeTerms(RecipeCollection collection) {
+    private List<String> recipeTerms(RecipeCollection collection) {
+        ContextMap context = recipeContext;
         List<String> terms = new ArrayList<>();
-        for (RecipeHolder<?> holder : collection.getRecipes()) {
-            terms.addAll(SearchTerms.of(holder.value().getResultItem(collection.registryAccess())));
+        if (context == null) {
+            return terms;
+        }
+        for (RecipeDisplayEntry entry : collection.getRecipes()) {
+            for (ItemStack result : entry.resultItems(context)) {
+                terms.addAll(SearchTerms.of(result));
+            }
         }
         return terms;
     }

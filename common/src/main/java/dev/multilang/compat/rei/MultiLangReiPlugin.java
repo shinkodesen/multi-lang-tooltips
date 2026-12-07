@@ -3,7 +3,7 @@ package dev.multilang.compat.rei;
 import dev.multilang.MultiLang;
 import me.shedaniel.rei.api.client.plugins.REIClientPlugin;
 import me.shedaniel.rei.api.client.search.method.InputMethodRegistry;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 /**
  * REI integration: adds a "Second language" input method that also matches item names in the
@@ -13,6 +13,6 @@ import net.minecraft.resources.ResourceLocation;
 public class MultiLangReiPlugin implements REIClientPlugin {
     @Override
     public void registerInputMethods(InputMethodRegistry registry) {
-        registry.add(ResourceLocation.fromNamespaceAndPath(MultiLang.MOD_ID, "second_language"), SecondLanguageInputMethod.INSTANCE);
+        registry.add(Identifier.fromNamespaceAndPath(MultiLang.MOD_ID, "second_language"), SecondLanguageInputMethod.INSTANCE);
     }
 }

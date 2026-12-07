@@ -5,6 +5,7 @@ import dev.multilang.config.screen.MultiLangConfigScreen;
 import dev.multilang.lang.SecondaryLanguage;
 import dev.multilang.toggle.MainLanguageToggle;
 import dev.multilang.tooltip.TooltipHandler;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -13,7 +14,7 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
@@ -32,16 +33,20 @@ public final class MultiLangNeoForge {
     public MultiLangNeoForge(IEventBus modBus, ModContainer container) {
         MultiLang.init(FMLPaths.CONFIGDIR.get());
 
-        modBus.addListener((RegisterClientReloadListenersEvent event) ->
-                event.registerReloadListener((ResourceManagerReloadListener) SecondaryLanguage::reload));
+        modBus.addListener((AddClientReloadListenersEvent event) ->
+                event.addListener(Identifier.fromNamespaceAndPath(MultiLang.MOD_ID, "secondary_language"),
+                        (ResourceManagerReloadListener) SecondaryLanguage::reload));
 
         NeoForge.EVENT_BUS.addListener((ItemTooltipEvent event) ->
                 TooltipHandler.onTooltip(event.getItemStack(), event.getToolTip()));
 
-        modBus.addListener((RegisterKeyMappingsEvent event) -> event.register(MainLanguageToggle.KEY));
+        modBus.addListener((RegisterKeyMappingsEvent event) -> {
+            event.registerCategory(MainLanguageToggle.CATEGORY);
+            event.register(MainLanguageToggle.KEY);
+        });
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> MainLanguageToggle.onClientTick());
         NeoForge.EVENT_BUS.addListener((ScreenEvent.KeyPressed.Post event) ->
-                MainLanguageToggle.onScreenKeyPressed(event.getScreen(), event.getKeyCode(), event.getScanCode()));
+                MainLanguageToggle.onScreenKeyPressed(event.getScreen(), event.getKeyEvent()));
 
         // "Config" button in NeoForge's mod list. The screen is drawn by Cloth Config, so only offer it then.
         if (ModList.get().isLoaded(CLOTH_CONFIG)) {

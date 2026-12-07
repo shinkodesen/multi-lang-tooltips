@@ -6,8 +6,8 @@ import net.minecraft.client.gui.screens.recipebook.RecipeCollection;
 import net.minecraft.client.multiplayer.SessionSearchTrees;
 import net.minecraft.client.searchtree.SearchTree;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -40,8 +40,8 @@ abstract class SessionSearchTreesMixin implements SessionSearchWrapper.Holder {
     }
 
     @Inject(method = "updateRecipes", at = @At("HEAD"))
-    private void multilang$recipeContents(ClientRecipeBook book, RegistryAccess.Frozen registries, CallbackInfo ci) {
-        multilang$wrapper.recipeContents(book.getCollections());
+    private void multilang$recipeContents(ClientRecipeBook book, Level level, CallbackInfo ci) {
+        multilang$wrapper.recipeContents(book.getCollections(), level);
     }
 
     @Inject(method = "creativeNameSearch()Lnet/minecraft/client/searchtree/SearchTree;",
