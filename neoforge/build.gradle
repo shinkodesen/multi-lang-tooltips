@@ -42,6 +42,21 @@ dependencies {
         modLocalRuntime "maven.modrinth:jade:${rootProject.jade_neoforge_version}"
     }
 
+    // Recipe viewers: JEI and EMI find the plugins in common by annotation; REI needs the small
+    // annotated subclass in this module. runClient loads the one dev_recipe_viewer names.
+    modCompileOnly("me.shedaniel:RoughlyEnoughItems-neoforge:${rootProject.rei_version}") { transitive = false }
+    def viewer = rootProject.dev_recipe_viewer
+    if (viewer == 'jei') {
+        modLocalRuntime "mezz.jei:jei-${rootProject.minecraft_version}-neoforge:${rootProject.jei_version}"
+        // Bundled inside JEI's jar, which the dev client doesn't unpack, so it's listed on its own.
+        modLocalRuntime "net.mezzdev.config:mezz_config-${rootProject.minecraft_version}-neoforge:${rootProject.mezz_config_version}"
+    } else if (viewer == 'emi') {
+        modLocalRuntime "dev.emi:emi-neoforge:${rootProject.emi_version}"
+    } else if (viewer == 'rei') {
+        modLocalRuntime "me.shedaniel:RoughlyEnoughItems-neoforge:${rootProject.rei_version}"
+        modLocalRuntime "dev.architectury:architectury-neoforge:${rootProject.architectury_version}"
+    }
+
     // Optional: the config screen needs Cloth Config; NeoForge's mod list shows the Config button.
     modCompileOnly "me.shedaniel.cloth:cloth-config-neoforge:${rootProject.cloth_config_version}"
     modLocalRuntime "me.shedaniel.cloth:cloth-config-neoforge:${rootProject.cloth_config_version}"
