@@ -107,6 +107,18 @@ You need JDK 17 or newer. Gradle is downloaded by the wrapper.
 The mod jars are written to `fabric/build/libs/multilang-fabric-<version>.jar` and
 `forge/build/libs/multilang-forge-<version>.jar`.
 
+## Releasing
+
+One GitHub release holds the jars for every Minecraft version and loader. The Release workflow
+(`.github/workflows/release.yml`, on `main`) builds `main`, `1.21.1` and `26.3` and attaches all
+the jars to a draft release:
+
+1. Bump `mod_version` in `gradle.properties` to the same version on every branch.
+2. Tag `main` with it (`git tag v0.3.0 main`, then `git push origin v0.3.0`), or run **Release**
+   from the repository's Actions tab and type the version. The tag must be on `main`, because
+   only `main` has the workflow.
+3. Check the draft release on GitHub, edit its notes, and publish it.
+
 ## Project layout
 
 Built with [Architectury Loom](https://github.com/architectury/architectury-loom) and Mojang's
