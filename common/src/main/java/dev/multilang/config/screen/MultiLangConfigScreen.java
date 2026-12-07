@@ -8,7 +8,6 @@ import me.shedaniel.clothconfig2.api.AbstractConfigListEntry;
 import me.shedaniel.clothconfig2.api.ConfigBuilder;
 import me.shedaniel.clothconfig2.api.ConfigCategory;
 import me.shedaniel.clothconfig2.api.ConfigEntryBuilder;
-import me.shedaniel.clothconfig2.impl.builders.DropdownMenuBuilder;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.language.LanguageInfo;
@@ -16,7 +15,6 @@ import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -55,7 +53,7 @@ public final class MultiLangConfigScreen {
                 .setSaveConsumer(value -> edited.hideMainLanguage = value)
                 .build());
 
-        settings.add(languageDropdown(edited.targetLanguage, defaults.targetLanguage,
+        settings.add(languagePicker(edited.targetLanguage, defaults.targetLanguage,
                 value -> edited.targetLanguage = value));
 
         settings.add(entries.startEnumSelector(Component.translatable(KEY + "enchantment_key"),
@@ -93,26 +91,12 @@ public final class MultiLangConfigScreen {
         return builder.build();
     }
 
-    /**
-     * "None" followed by a searchable list of every language the game offers, shown as
-     * "Español (España)  es_es".
-     */
-    private static LanguageDropdownEntry languageDropdown(String current, String defaultValue,
-                                                          Consumer<String> saveConsumer) {
+    /** A button showing the chosen language; it opens a searchable list like the game's language screen. */
+    private static LanguagePickerEntry languagePicker(String current, String defaultValue,
+                                                      Consumer<String> saveConsumer) {
         Map<String, LanguageInfo> languages = Minecraft.getInstance().getLanguageManager().getLanguages();
-        List<String> codes = new ArrayList<>();
-        codes.add(MultiLangConfig.NO_LANGUAGE);
-        languages.keySet().stream()
-                .sorted(Comparator.comparing(code -> label(languages, code).getString(), String.CASE_INSENSITIVE_ORDER))
-                .forEach(codes::add);
-
-        LanguageDropdownEntry entry = new LanguageDropdownEntry(Component.translatable(KEY + "target_language"),
-                () -> defaultValue, saveConsumer, codes,
-                DropdownMenuBuilder.TopCellElementBuilder.of(current,
-                        typed -> parseLanguage(languages, typed),
-                        code -> label(languages, code)),
-                DropdownMenuBuilder.CellCreatorBuilder.of(code -> label(languages, code)));
-        entry.setSuggestionMode(false);
+        LanguagePickerEntry entry = new LanguagePickerEntry(Component.translatable(KEY + "target_language"),
+                current, () -> defaultValue, code -> label(languages, code), saveConsumer);
         entry.setErrorSupplier(() -> {
             String code = entry.getValue();
             return MultiLangConfig.NO_LANGUAGE.equals(code) || languages.containsKey(code)
@@ -122,30 +106,12 @@ public final class MultiLangConfigScreen {
         return entry;
     }
 
+    /** "None", the language as the game's language screen shows it, or the bare code if it's unknown. */
     private static Component label(Map<String, LanguageInfo> languages, String code) {
         if (MultiLangConfig.NO_LANGUAGE.equals(code)) {
             return Component.translatable(KEY + "target_language.none");
         }
         LanguageInfo info = languages.get(code);
-        return info == null
-                ? Component.literal(code)
-                : Component.literal(info.toComponent().getString() + "  " + code);
-    }
-
-    /** Accepts a language code ("ja_jp"), "none", or the label shown in the list. */
-    private static @Nullable String parseLanguage(Map<String, LanguageInfo> languages, String typed) {
-        String text = typed.trim();
-        String code = text.toLowerCase(Locale.ROOT);
-        if (languages.containsKey(code)) {
-            return code;
-        }
-        if (code.equals(MultiLangConfig.NO_LANGUAGE)
-                || text.equalsIgnoreCase(label(languages, MultiLangConfig.NO_LANGUAGE).getString())) {
-            return MultiLangConfig.NO_LANGUAGE;
-        }
-        return languages.keySet().stream()
-                .filter(candidate -> label(languages, candidate).getString().equalsIgnoreCase(text))
-                .findFirst()
-                .orElse(null);
+        return info == null ? Component.literal(code) : info.toComponent();
     }
 }
