@@ -4,6 +4,7 @@ import dev.multilang.MultiLang;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.Block;
 import snownee.jade.api.IWailaClientRegistration;
+import snownee.jade.api.IWailaCommonRegistration;
 import snownee.jade.api.IWailaPlugin;
 import snownee.jade.api.WailaPlugin;
 
@@ -14,8 +15,12 @@ import snownee.jade.api.WailaPlugin;
 @WailaPlugin(MultiLang.MOD_ID)
 public final class MultiLangJadePlugin implements IWailaPlugin {
     @Override
-    public void registerClient(IWailaClientRegistration registration) {
+    public void register(IWailaCommonRegistration registration) {
         SecondLanguageNameProvider.registration = registration;
+    }
+
+    @Override
+    public void registerClient(IWailaClientRegistration registration) {
         registration.registerBlockComponent(SecondLanguageNameProvider.ForBlock.INSTANCE, Block.class);
         registration.registerEntityComponent(SecondLanguageNameProvider.ForEntity.INSTANCE, Entity.class);
     }

@@ -24,46 +24,43 @@ configurations {
 }
 
 dependencies {
-    modImplementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${rootProject.fabric_api_version}"
+    implementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${rootProject.fabric_api_version}"
 
     // Optional "what am I looking at" mods: compiled against, not runtime requirements.
     // runClient loads one of them, picked by the dev_overlay property.
-    modCompileOnly "maven.modrinth:jade:${rootProject.jade_fabric_version}"
-    modCompileOnly "mcp.mobius.waila:wthit-api:fabric-${rootProject.wthit_version}"
+    compileOnly "maven.modrinth:jade:${rootProject.jade_fabric_version}"
     if (rootProject.dev_overlay == 'wthit') {
-        modLocalRuntime "mcp.mobius.waila:wthit:fabric-${rootProject.wthit_version}"
-        modLocalRuntime "lol.bai:badpackets:fabric-${rootProject.badpackets_version}"
+        localRuntime "maven.modrinth:wthit:fabric-${rootProject.wthit_version}"
+        localRuntime "maven.modrinth:badpackets:fabric-0.12.3"
     } else {
-        modLocalRuntime "maven.modrinth:jade:${rootProject.jade_fabric_version}"
+        localRuntime "maven.modrinth:jade:${rootProject.jade_fabric_version}"
     }
 
     // Optional: the config screen needs Cloth Config, and Mod Menu shows the button to open it.
-    modCompileOnly("me.shedaniel.cloth:cloth-config-fabric:${rootProject.cloth_config_version}") {
+    compileOnly("me.shedaniel.cloth:cloth-config-fabric:${rootProject.cloth_config_version}") { transitive = false }
+    localRuntime("me.shedaniel.cloth:cloth-config-fabric:${rootProject.cloth_config_version}") {
         exclude group: 'net.fabricmc.fabric-api'
     }
-    modLocalRuntime("me.shedaniel.cloth:cloth-config-fabric:${rootProject.cloth_config_version}") {
-        exclude group: 'net.fabricmc.fabric-api'
-    }
+
     // Recipe viewers: the search plugins live in common; runClient loads the one dev_recipe_viewer names.
     def viewer = rootProject.dev_recipe_viewer
     if (viewer == 'jei') {
-        modLocalRuntime "mezz.jei:jei-${rootProject.minecraft_version}-fabric:${rootProject.jei_version}"
-    } else if (viewer == 'emi') {
-        modLocalRuntime "dev.emi:emi-fabric:${rootProject.emi_version}"
+        localRuntime("mezz.jei:jei-${rootProject.minecraft_version}-fabric:${rootProject.jei_version}") { transitive = false }
+        localRuntime "net.mezzdev.config:mezz_config-${rootProject.minecraft_version}-fabric:${rootProject.mezz_config_version}"
     } else if (viewer == 'rei') {
-        modLocalRuntime("me.shedaniel:RoughlyEnoughItems-fabric:${rootProject.rei_version}") {
+        localRuntime("me.shedaniel:RoughlyEnoughItems-fabric:${rootProject.rei_version}") {
             exclude group: 'net.fabricmc.fabric-api'
         }
-        modLocalRuntime("dev.architectury:architectury-fabric:${rootProject.architectury_version}") {
+        localRuntime("dev.architectury:architectury-fabric:${rootProject.architectury_version}") {
             exclude group: 'net.fabricmc.fabric-api'
         }
     }
 
-    modCompileOnly("com.terraformersmc:modmenu:${rootProject.modmenu_version}") { transitive = false }
-    modLocalRuntime("com.terraformersmc:modmenu:${rootProject.modmenu_version}") { transitive = false }
+    compileOnly("com.terraformersmc:modmenu:${rootProject.modmenu_version}") { transitive = false }
+    localRuntime("com.terraformersmc:modmenu:${rootProject.modmenu_version}") { transitive = false }
 
-    common(project(path: ':common', configuration: 'namedElements')) { transitive = false }
+    common(project(path: ':common')) { transitive = false }
     shadowBundle project(path: ':common', configuration: 'transformProductionFabric')
 }
 
@@ -76,11 +73,17 @@ processResources {
     }
 }
 
-shadowJar {
-    configurations = [project.configurations.shadowBundle]
-    archiveClassifier = 'dev-shadow'
+jar {
+    archiveClassifier = 'raw'
 }
 
-remapJar {
-    inputFile.set shadowJar.archiveFile
+// The mod jar: this module's jar (as Loom finished it) plus the common code.
+shadowJar {
+    dependsOn jar
+    mainSpec.sourcePaths.clear()
+    from(zipTree(jar.archiveFile))
+    configurations = [project.configurations.shadowBundle]
+    archiveClassifier = null
 }
+
+assemble.dependsOn shadowJar

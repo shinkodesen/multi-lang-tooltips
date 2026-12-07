@@ -10,7 +10,9 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen;
 import net.minecraft.client.gui.screens.inventory.BookEditScreen;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 
 /**
  * The "hide/show game language" key (unbound by default; set it in Controls). Each loader registers
@@ -18,8 +20,15 @@ import net.minecraft.network.chat.Component;
  * presses inside screens, so the key also works while an inventory is open.
  */
 public final class MainLanguageToggle {
+    /**
+     * The Controls screen heading; its label is the lang key {@code key.category.multilang.main}.
+     * Each loader adds it to the Controls screen its own way (Fabric: vanilla's register, NeoForge: an event).
+     */
+    public static final KeyMapping.Category CATEGORY =
+            new KeyMapping.Category(Identifier.fromNamespaceAndPath("multilang", "main"));
+
     public static final KeyMapping KEY = new KeyMapping("key.multilang.toggle_main_language",
-            InputConstants.Type.KEYSYM, InputConstants.UNKNOWN.getValue(), "key.categories.multilang");
+            InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), CATEGORY);
 
     private MainLanguageToggle() {}
 
@@ -31,8 +40,8 @@ public final class MainLanguageToggle {
     }
 
     /** Handles presses inside screens, except while typing text. */
-    public static void onScreenKeyPressed(Screen screen, int keyCode, int scanCode) {
-        if (KEY.matches(keyCode, scanCode) && !isTyping(screen)) {
+    public static void onScreenKeyPressed(Screen screen, KeyEvent event) {
+        if (KEY.matches(event) && !isTyping(screen)) {
             toggle();
         }
     }
@@ -60,9 +69,9 @@ public final class MainLanguageToggle {
         boolean hidden = MultiLangConfig.toggleHideMainLanguage();
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player != null) {
-            minecraft.player.displayClientMessage(Component.translatable(hidden
+            minecraft.player.sendOverlayMessage(Component.translatable(hidden
                     ? "multilang.toggle.main_language_hidden"
-                    : "multilang.toggle.main_language_shown").withStyle(ChatFormatting.GRAY), true);
+                    : "multilang.toggle.main_language_shown").withStyle(ChatFormatting.GRAY));
         }
     }
 }

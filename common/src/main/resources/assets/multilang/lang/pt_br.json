@@ -7,7 +7,7 @@
   "multilang.toggle.main_language_shown": "Dicas: os dois idiomas",
   "multilang.rei.input_method": "Segundo idioma",
   "multilang.rei.input_method.description": "Também encontra itens pelo nome no segundo idioma escolhido no Multi-Lang Tooltips.",
-  "key.categories.multilang": "Multi-Lang Tooltips",
+  "key.category.multilang.main": "Multi-Lang Tooltips",
   "key.multilang.toggle_main_language": "Ocultar/mostrar idioma do jogo",
   "multilang.config.title": "Multi-Lang Tooltips",
   "multilang.config.category.general": "Geral",

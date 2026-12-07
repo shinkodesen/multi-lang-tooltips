@@ -23,43 +23,36 @@ configurations {
     }
 }
 
-repositories {
-    maven { url = 'https://maven.neoforged.net/releases/' }
-}
-
 dependencies {
     neoForge "net.neoforged:neoforge:${rootProject.neoforge_version}"
 
-    common(project(path: ':common', configuration: 'namedElements')) { transitive = false }
+    common(project(path: ':common')) { transitive = false }
     shadowBundle project(path: ':common', configuration: 'transformProductionNeoForge')
 
     // Optional "what am I looking at" mods: the plugins live in common and are found by Jade
     // (@WailaPlugin) and WTHIT (waila_plugins.json) themselves. runClient loads one of them.
     if (rootProject.dev_overlay == 'wthit') {
-        modLocalRuntime "mcp.mobius.waila:wthit:neo-${rootProject.wthit_version}"
-        modLocalRuntime "lol.bai:badpackets:neo-${rootProject.badpackets_version}"
+        localRuntime "maven.modrinth:wthit:neo-${rootProject.wthit_version}"
+        localRuntime "maven.modrinth:badpackets:neo-0.12.3"
     } else {
-        modLocalRuntime "maven.modrinth:jade:${rootProject.jade_neoforge_version}"
+        localRuntime "maven.modrinth:jade:${rootProject.jade_neoforge_version}"
     }
 
-    // Recipe viewers: JEI and EMI find the plugins in common by annotation; REI needs the small
-    // annotated subclass in this module. runClient loads the one dev_recipe_viewer names.
-    modCompileOnly("me.shedaniel:RoughlyEnoughItems-neoforge:${rootProject.rei_version}") { transitive = false }
+    // Recipe viewers: JEI finds the plugin in common by annotation; REI needs the small annotated
+    // subclass in this module. runClient loads the one dev_recipe_viewer names.
+    compileOnly("me.shedaniel:RoughlyEnoughItems-neoforge:${rootProject.rei_version}") { transitive = false }
     def viewer = rootProject.dev_recipe_viewer
     if (viewer == 'jei') {
-        modLocalRuntime "mezz.jei:jei-${rootProject.minecraft_version}-neoforge:${rootProject.jei_version}"
-        // Bundled inside JEI's jar, which the dev client doesn't unpack, so it's listed on its own.
-        modLocalRuntime "net.mezzdev.config:mezz_config-${rootProject.minecraft_version}-neoforge:${rootProject.mezz_config_version}"
-    } else if (viewer == 'emi') {
-        modLocalRuntime "dev.emi:emi-neoforge:${rootProject.emi_version}"
+        localRuntime("mezz.jei:jei-${rootProject.minecraft_version}-neoforge:${rootProject.jei_version}") { transitive = false }
+        localRuntime "net.mezzdev.config:mezz_config-${rootProject.minecraft_version}-neoforge:${rootProject.mezz_config_version}"
     } else if (viewer == 'rei') {
-        modLocalRuntime "me.shedaniel:RoughlyEnoughItems-neoforge:${rootProject.rei_version}"
-        modLocalRuntime "dev.architectury:architectury-neoforge:${rootProject.architectury_version}"
+        localRuntime "me.shedaniel:RoughlyEnoughItems-neoforge:${rootProject.rei_version}"
+        localRuntime "dev.architectury:architectury-neoforge:${rootProject.architectury_version}"
     }
 
     // Optional: the config screen needs Cloth Config; NeoForge's mod list shows the Config button.
-    modCompileOnly "me.shedaniel.cloth:cloth-config-neoforge:${rootProject.cloth_config_version}"
-    modLocalRuntime "me.shedaniel.cloth:cloth-config-neoforge:${rootProject.cloth_config_version}"
+    compileOnly("me.shedaniel.cloth:cloth-config-neoforge:${rootProject.cloth_config_version}") { transitive = false }
+    localRuntime "me.shedaniel.cloth:cloth-config-neoforge:${rootProject.cloth_config_version}"
 }
 
 processResources {
@@ -71,11 +64,17 @@ processResources {
     }
 }
 
-shadowJar {
-    configurations = [project.configurations.shadowBundle]
-    archiveClassifier = 'dev-shadow'
+jar {
+    archiveClassifier = 'raw'
 }
 
-remapJar {
-    inputFile.set shadowJar.archiveFile
+// The mod jar: this module's jar (as Loom finished it) plus the common code.
+shadowJar {
+    dependsOn jar
+    mainSpec.sourcePaths.clear()
+    from(zipTree(jar.archiveFile))
+    configurations = [project.configurations.shadowBundle]
+    archiveClassifier = null
 }
+
+assemble.dependsOn shadowJar

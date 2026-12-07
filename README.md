@@ -29,8 +29,7 @@ Espada de diamante      <- added by this mod
   furnace, inventory) find items by their second-language name too, and by enchantment names, so
   `filo` finds Sharpness books.
 - The same works in recipe viewers:
-  - [JEI](https://modrinth.com/mod/jei) and [EMI](https://modrinth.com/mod/emi): every
-    second-language name is added as a search alias. Changes to the language apply from the next
+  - [JEI](https://modrinth.com/mod/jei): every second-language name is added as a search alias. Changes to the language apply from the next
     world join.
   - [REI](https://modrinth.com/mod/rei): choose the **Second language** input method from the menu
     next to REI's search field (REI may also offer it in a hint).
@@ -43,8 +42,11 @@ Espada de diamante      <- added by this mod
 | 1.20.1    | Forge    | `main`   | Ready (not yet released) |
 | 1.21.1    | Fabric   | `1.21.1` | Ready (not yet released) |
 | 1.21.1    | NeoForge | `1.21.1` | Ready (not yet released) |
+| 26.3      | Fabric   | `26.3`   | In progress |
+| 26.3      | NeoForge | `26.3`   | In progress |
 
-Each Minecraft version lives on its own branch. **This is the `1.21.1` branch.**
+Each Minecraft version lives on its own branch. **This is the `26.3` branch.** EMI has no 26.x
+release yet, so its search support is only on the older branches.
 
 ## Configuration
 
@@ -76,34 +78,36 @@ Without those mods, edit `config/multilang.json` instead. The mod works the same
 - [x] 1.20.1 Forge port
 - [x] 1.21.1 Fabric port
 - [x] 1.21.1 NeoForge port
+- [ ] 26.3 Fabric and NeoForge port
 - [x] Key to hide the game language in tooltips
-- [x] Search by second-language names (creative search, recipe book, JEI, EMI, REI)
+- [x] Search by second-language names (creative search, recipe book, JEI, EMI, REI; EMI not on 26.3)
 - [x] The mod's own text (settings, key names, hints) translated into 25 languages
 
 ## Requirements
 
-**1.21.1 Fabric:** Fabric Loader 0.18.6 or newer, and Fabric API.
-Optional: Jade 15.x or WTHIT 12.x, and Cloth Config 15.x with Mod Menu 11.x for the config screen.
-Search integrations: JEI 19.x, EMI 1.1.x, REI 16.x.
+**26.3 Fabric:** Fabric Loader 0.20.1 or newer, and Fabric API.
+Optional: Jade 26.3.x or WTHIT 21.x, and Cloth Config 26.3.x with Mod Menu 21.x for the config screen.
+Search integrations: JEI 31.x, REI 26.3.x.
 
-**1.21.1 NeoForge:** NeoForge 21.1 or newer.
-Optional: Jade 15.x or WTHIT 12.x, and Cloth Config 15.x for the config screen.
-Search integrations: JEI 19.x, EMI 1.1.x, REI 16.x.
+**26.3 NeoForge:** NeoForge 26.3 or newer.
+Optional: Jade 26.3.x or WTHIT 21.x, and Cloth Config 26.3.x for the config screen.
+Search integrations: JEI 31.x, REI 26.3.x.
 
-For 1.20.1 (Fabric and Forge), see the `main` branch.
+For 1.21.1 see the `1.21.1` branch; for 1.20.1 (Fabric and Forge), see the `main` branch.
 
 The mod is client-only: servers don't need it, and it works on vanilla servers.
 
 ## Building
 
-You need JDK 21 or newer. Gradle is downloaded by the wrapper.
+You need JDK 21 or newer to run Gradle. The build downloads JDK 25 (which 26.3 needs) by itself.
+Gradle is downloaded by the wrapper.
 
 ```sh
 ./gradlew build              # builds the mod and runs unit tests
 ./gradlew :fabric:runClient  # launches a dev client with the mod (and Jade)
 ./gradlew :fabric:runClient -Pdev_overlay=wthit  # same, with WTHIT instead of Jade
 ./gradlew :neoforge:runClient  # NeoForge dev client (also accepts -Pdev_overlay=wthit)
-./gradlew :fabric:runClient -Pdev_recipe_viewer=emi  # recipe viewer: jei (default), emi, rei or none
+./gradlew :fabric:runClient -Pdev_recipe_viewer=rei  # recipe viewer: jei (default), rei or none
 ```
 
 The mod jars are written to `fabric/build/libs/multilang-fabric-<version>.jar` and
@@ -125,7 +129,7 @@ common/   Loader-independent code (vanilla classes only)
   compat/wthit/            WTHIT plugin (listed in waila_plugins.json, loaded only by WTHIT)
   search/                  Second-language search terms and the wrapped vanilla search tree
   mixin/SessionSearchTreesMixin  Wraps the creative-search and recipe-book trees the game hands out
-  compat/jei, emi, rei     Search plugins (loaded by each viewer only when it is installed)
+  compat/jei, rei          Search plugins (loaded by each viewer only when it is installed)
   config/MultiLangConfig   Settings, saved to config/multilang.json
   config/screen/           Cloth Config screen (loaded only when Cloth Config is installed)
 fabric/   Fabric entrypoint (wires Fabric API events to common) and Mod Menu button

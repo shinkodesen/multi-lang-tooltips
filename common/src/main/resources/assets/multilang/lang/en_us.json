@@ -9,7 +9,7 @@
   "multilang.rei.input_method": "Second language",
   "multilang.rei.input_method.description": "Also finds items by their name in the second language chosen in Multi-Lang Tooltips.",
 
-  "key.categories.multilang": "Multi-Lang Tooltips",
+  "key.category.multilang.main": "Multi-Lang Tooltips",
   "key.multilang.toggle_main_language": "Hide/show game language",
 
   "multilang.config.title": "Multi-Lang Tooltips",

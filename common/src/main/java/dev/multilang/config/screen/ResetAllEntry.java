@@ -2,10 +2,11 @@ package dev.multilang.config.screen;
 
 import com.google.common.collect.ImmutableList;
 import me.shedaniel.clothconfig2.api.AbstractConfigListEntry;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 
@@ -34,18 +35,19 @@ final class ResetAllEntry extends AbstractConfigListEntry<Boolean> {
             if (child instanceof Button reset
                     && reset.getMessage().getContents() instanceof TranslatableContents key
                     && CLOTH_RESET_KEY.equals(key.getKey())) {
-                reset.onPress();
+                // Any input will do: Cloth's reset buttons ignore which key or click pressed them.
+                reset.onPress(new KeyEvent(0, 0, 0));
             }
         }
     }
 
     @Override
-    public void render(GuiGraphics graphics, int index, int y, int x, int entryWidth, int entryHeight,
-                       int mouseX, int mouseY, boolean isHovered, float delta) {
-        super.render(graphics, index, y, x, entryWidth, entryHeight, mouseX, mouseY, isHovered, delta);
+    public void extractRenderState(GuiGraphicsExtractor graphics, int index, int y, int x, int entryWidth,
+                                   int entryHeight, int mouseX, int mouseY, boolean isHovered, float delta) {
+        super.extractRenderState(graphics, index, y, x, entryWidth, entryHeight, mouseX, mouseY, isHovered, delta);
         button.setX(x + (entryWidth - BUTTON_WIDTH) / 2);
         button.setY(y);
-        button.render(graphics, mouseX, mouseY, delta);
+        button.extractRenderState(graphics, mouseX, mouseY, delta);
     }
 
     @Override

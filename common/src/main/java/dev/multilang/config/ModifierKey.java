@@ -1,6 +1,6 @@
 package dev.multilang.config;
 
-import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.Minecraft;
 import org.jetbrains.annotations.Nullable;
 
 /** When an optional tooltip extra (like enchantment translations) is shown. */
@@ -18,10 +18,11 @@ public enum ModifierKey {
     }
 
     public boolean isActive() {
+        Minecraft minecraft = Minecraft.getInstance();
         return switch (this) {
-            case SHIFT -> Screen.hasShiftDown();
-            case CONTROL -> Screen.hasControlDown();
-            case ALT -> Screen.hasAltDown();
+            case SHIFT -> minecraft.hasShiftDown();
+            case CONTROL -> minecraft.hasControlDown();
+            case ALT -> minecraft.hasAltDown();
             case ALWAYS -> true;
             case NEVER -> false;
         };
