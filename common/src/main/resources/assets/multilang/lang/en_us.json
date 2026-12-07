@@ -15,15 +15,11 @@
   "multilang.config.title": "Multi-Lang Tooltips",
   "multilang.config.category.general": "General",
   "multilang.config.enabled": "Show second language",
-  "multilang.config.enabled.tooltip": "Show names in the second language. Turn off to hide everything this mod adds.",
   "multilang.config.hide_main_language": "Second language only",
-  "multilang.config.hide_main_language.tooltip": "Show item and enchantment names only in the second language, in place of your game language. To toggle it in game, bind the \"Hide/show game language\" key under Controls.",
   "multilang.config.target_language": "Second language",
-  "multilang.config.target_language.tooltip": "The language shown under names. Translations come from the game's own language files, so they match the official wording. Nothing is shown while it matches your game language.",
   "multilang.config.target_language.none": "None",
   "multilang.config.target_language.unknown": "Not a language the game offers",
   "multilang.config.enchantment_key": "Enchantment translations",
-  "multilang.config.enchantment_key.tooltip": "When to add the second-language name to each enchantment in item tooltips.",
   "multilang.config.modifier_key.shift": "Hold Shift",
   "multilang.config.modifier_key.control": "Hold Ctrl",
   "multilang.config.modifier_key.alt": "Hold Alt",
@@ -32,5 +28,6 @@
   "multilang.config.enchantment_hint": "Show key hint",
   "multilang.config.enchantment_hint.tooltip": "On enchanted items, show a \"Hold Shift for translations\" line while the key isn't held.",
   "multilang.config.popup_integration": "Look-at popup (Jade / WTHIT)",
-  "multilang.config.popup_integration.tooltip": "Add the second-language name to the \"what am I looking at\" popup from Jade or WTHIT. Only has an effect when one of them is installed."
+  "multilang.config.popup_integration.tooltip": "Add the second-language name to the \"what am I looking at\" popup from Jade or WTHIT. Only has an effect when one of them is installed.",
+  "multilang.config.reset_all": "Reset all"
 }
