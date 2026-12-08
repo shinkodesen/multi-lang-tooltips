@@ -26,7 +26,8 @@ configurations {
     }
     compileClasspath.extendsFrom common
     runtimeClasspath.extendsFrom common
-    developmentNeoForge.extendsFrom common
+    // No developmentNeoForge here: the loom.mods block above already puts common in the dev client,
+    // and a second copy makes NeoForge refuse to start (two modules export dev.multilang packages).
 
     // Files in this configuration are bundled into the final mod jar.
     shadowBundle {
