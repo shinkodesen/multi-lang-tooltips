@@ -61,6 +61,8 @@ dependencies {
         modLocalRuntime("mezz.jei:jei-${rootProject.minecraft_version}-forge:${rootProject.jei_version}") { transitive = false }
         // Bundled inside JEI's jar, which the dev client doesn't unpack, so it's listed on its own.
         modLocalRuntime "net.mezzdev.config:mezz_config-${rootProject.minecraft_version}-forge:${rootProject.mezz_config_version}"
+        // Also bundled inside JEI's jar. It isn't a mod, so Forge needs it as a runtime library.
+        forgeRuntimeLibrary "net.mezzdev:deduplicating-runner:${rootProject.deduplicating_runner_version}"
     } else if (viewer == 'emi') {
         modLocalRuntime "dev.emi:emi-forge:${rootProject.emi_version}"
     } else if (viewer == 'rei') {
