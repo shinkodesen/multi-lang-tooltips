@@ -8,9 +8,10 @@ modId = "multilang"
 version = "${version}"
 displayName = "Multi-Lang Tooltips"
 displayURL = "https://github.com/shinkodesen/multi-lang-tooltips"
-logoFile = "assets/multilang/icon.png"
+# A square icon (NeoForge 26.x; logoFile is now only for wide banners).
+iconFile = "assets/multilang/icon.png"
 # Keep the pixel-art edges sharp when the Mods screen scales the icon.
-logoBlur = false
+iconBlur = false
 description = '''
 Shows an item's name in a second language beneath its tooltip name.
 '''
